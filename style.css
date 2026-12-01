@@ -84,3 +84,8 @@
 
 /* Hide the two room navigation overlays; Aldric can still wander there */
 .room-hotspot{display:none!important}
+
+/* Companion care feedback */
+.need-info .track{overflow:hidden}
+.need-info .track i{transition:width .5s ease}
+#message{transition:opacity .25s ease}
