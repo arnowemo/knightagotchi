@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+<defs>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#17172d"/><stop offset=".58" stop-color="#343047"/><stop offset="1" stop-color="#5a4050"/></linearGradient>
+ <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#51404a"/><stop offset="1" stop-color="#171523"/></linearGradient>
+ <radialGradient id="fire"><stop stop-color="#fff18a"/><stop offset=".35" stop-color="#ff9b27"/><stop offset="1" stop-color="#c13e20" stop-opacity="0"/></radialGradient>
+ <linearGradient id="window" x2="0" y2="1"><stop stop-color="#101c45"/><stop offset="1" stop-color="#344b72"/></linearGradient>
+ <pattern id="stones" width="112" height="62" patternUnits="userSpaceOnUse"><path d="M0 0H112M0 31H112M56 0V31M20 31V62M92 31V62" fill="none" stroke="#75627b" stroke-width="5" opacity=".42"/></pattern>
+ <pattern id="tiles" width="96" height="54" patternUnits="userSpaceOnUse"><path d="M0 0H96M0 0V54M48 0V54" stroke="#9a7480" stroke-width="3" opacity=".28" fill="none"/></pattern>
+</defs>
+<rect width="960" height="540" fill="url(#wall)"/><rect width="960" height="380" fill="url(#stones)"/>
+<!-- ivy -->
+<g fill="#283d31" stroke="#526143" stroke-width="4"><path d="M0 0H180L164 30 190 44 154 65 175 90 132 112 142 145 100 157 92 195 56 184 35 218 0 198Z"/><path d="M180 0H240L220 40 242 66 210 88 228 121 190 145 180 190 150 175 142 125 165 80Z"/></g>
+<g fill="#a28a44"><path d="M30 20l22 10-18 17-22-12zM95 65l26 10-22 20-20-15zM160 12l18 13-14 20-19-12zM55 150l26 8-18 22-24-11z"/></g>
+<!-- banners -->
+<path d="M190 0H290V190L240 228 190 190Z" fill="#651f37" stroke="#d58a45" stroke-width="9"/><path d="M238 48v112m-33-76h66" stroke="#e8b44e" stroke-width="12"/>
+<path d="M765 0H860V172L812 205 765 172Z" fill="#5b1d35" stroke="#c77c46" stroke-width="8"/>
+<!-- window -->
+<path d="M390 350V104Q390 18 480 18H635Q725 18 725 104V350Z" fill="#171526" stroke="#80647b" stroke-width="18"/>
+<path d="M414 335V112Q414 42 485 42H630Q701 42 701 112V335Z" fill="url(#window)"/>
+<g fill="#e8d8ae"><circle cx="470" cy="105" r="4"/><circle cx="535" cy="83" r="3"/><circle cx="663" cy="140" r="4"/><circle cx="590" cy="66" r="3"/></g>
+<circle cx="603" cy="145" r="48" fill="#f3d9b6"/><circle cx="620" cy="130" r="42" fill="#aab1c9" opacity=".18"/>
+<path d="M414 278l45-65 27 33 31-58 45 63 42-38 49 67v55H414Z" fill="#202c49"/>
+<path d="M414 206H701M557 42V335M414 183H701" stroke="#5d526a" stroke-width="12"/>
+<!-- fireplace -->
+<rect x="22" y="280" width="245" height="180" fill="#343044" stroke="#92706c" stroke-width="12"/><path d="M58 450V373Q58 303 145 303Q232 303 232 373V450Z" fill="#120f1b" stroke="#a27a62" stroke-width="10"/>
+<ellipse cx="145" cy="414" rx="98" ry="92" fill="url(#fire)"/><path d="M95 447q-26-52 8-83 2 38 29 44-12-47 21-79 4 54 34 68 18 26-4 50Z" fill="#ff9a29"/><path d="M130 449q-16-37 13-66 3 35 21 47l-8 19Z" fill="#fff0a1"/>
+<rect x="20" y="265" width="260" height="20" fill="#b27c52"/><g fill="#f3d18c"><rect x="65" y="225" width="14" height="40"/><rect x="93" y="235" width="13" height="30"/><rect x="235" y="226" width="13" height="39"/></g>
+<!-- bookshelf -->
+<rect x="278" y="205" width="104" height="250" fill="#382536" stroke="#9b694c" stroke-width="10"/><path d="M282 278H378M282 365H378M282 445H378" stroke="#c18a57" stroke-width="9"/>
+<g fill="#a64d46"><rect x="292" y="220" width="12" height="49"/><rect x="311" y="218" width="16" height="51"/><rect x="336" y="227" width="13" height="42"/><rect x="355" y="216" width="13" height="53"/><rect x="294" y="291" width="14" height="65"/><rect x="316" y="292" width="12" height="64"/><rect x="337" y="300" width="17" height="56"/><rect x="359" y="289" width="12" height="67"/></g>
+<!-- lantern and bed -->
+<rect x="736" y="375" width="88" height="86" fill="#69402f" stroke="#bd8045" stroke-width="9"/><path d="M755 374v-38q24-40 48 0v38Z" fill="#ffb33d" stroke="#d28b39" stroke-width="8"/><circle cx="779" cy="352" r="25" fill="#ffd46a" opacity=".65"/>
+<rect x="820" y="295" width="140" height="170" fill="#56303c" stroke="#b57b4c" stroke-width="10"/><path d="M820 335Q820 286 890 286H960V374H820Z" fill="#7c3449" stroke="#d39a61" stroke-width="8"/><rect x="844" y="311" width="105" height="44" rx="10" fill="#e5d1c5"/>
+<!-- wall sconces -->
+<g fill="#d38a46"><path d="M890 160h28l-8 42h-12zM922 230h25l-8 40h-10zM710 230h25l-8 40h-10z"/></g><g fill="#ffcb64"><path d="M900 155q-20-30 4-49 20 24 6 49zM931 224q-18-27 4-43 18 23 5 43zM719 224q-18-27 4-43 18 23 5 43z"/></g>
+<!-- floor and rug -->
+<path d="M0 455H960V540H0Z" fill="url(#floor)"/><path d="M0 455H960V540H0Z" fill="url(#tiles)"/>
+<path d="M165 468H790L850 535H110Z" fill="#76243d" stroke="#d39b4d" stroke-width="9"/><path d="M185 478H775L817 525H143Z" fill="none" stroke="#e8bb64" stroke-width="5"/>
+<g fill="#d9a85b"><rect x="150" y="493" width="24" height="8"/><rect x="786" y="493" width="24" height="8"/><rect x="474" y="484" width="12" height="12"/></g>
+</svg>
