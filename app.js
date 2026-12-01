@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id);
 const base={health:100,hunger:76,energy:82,bond:20,xp:0,gold:24,potions:2,rations:3,enemyHp:30,combat:false,lastTick:Date.now(),day:1,dayProgress:0,hungerProgress:0,energyProgress:0,sleepUntil:0,sleepProgress:0,healthProgress:0,ownedGear:["starter"],equippedGear:{helmet:"starter",weapon:"starter",cape:"starter"}};
 let saved={};try{saved=JSON.parse(localStorage.getItem("knightagotchi-save")||"{}")||{}}catch(e){}
-const RESET_VERSION=3;
+const RESET_VERSION=4;
 if(saved._resetVersion!==RESET_VERSION){
  saved.gold=24;
  saved.ownedGear=["starter"];
