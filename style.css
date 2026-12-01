@@ -17,3 +17,12 @@
 .pixel-scene .moon,.pixel-scene .castle-back,.pixel-scene .window-glow,.pixel-scene .floor{display:none!important}
 .pet-stage{bottom:42px}
 .scene-caption{position:absolute;z-index:3;bottom:7px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#211523dd;border:1px solid #bd884f;border-radius:20px;padding:5px 13px;color:#e8c38b}
+
+/* Living companion animations */
+.pet{animation:aldric-idle 2.4s steps(2,end) infinite;will-change:transform,background-image}
+.pet.pet-sleeping{animation:aldric-sleep 2.8s ease-in-out infinite}
+.pet.pet-happy{animation:aldric-happy .42s steps(2,end) infinite}
+.pet.pet-needs{animation:aldric-tired 2s ease-in-out infinite}
+@keyframes aldric-happy{0%,100%{translate:0 0;rotate:0deg}25%{translate:0 -5px;rotate:-2deg}75%{translate:0 -3px;rotate:2deg}}
+@keyframes aldric-tired{0%,100%{translate:0 0}50%{translate:0 2px}}
+.pet-bubble{transition:transform .2s ease,opacity .2s ease}
