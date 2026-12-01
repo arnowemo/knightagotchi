@@ -1,7 +1,9 @@
 const $=id=>document.getElementById(id);
-const base={health:100,hunger:76,energy:82,bond:20,xp:0,gold:10,potions:2,rations:3,enemyHp:30,combat:false,lastTick:Date.now(),day:1,dayProgress:0,hungerProgress:0,energyProgress:0,sleepUntil:0,sleepProgress:0,healthProgress:0,ownedGear:["starter"],equippedGear:{helmet:"starter",weapon:"starter",cape:"starter"}};
+const base={health:100,hunger:76,energy:82,bond:20,xp:0,gold:24,potions:2,rations:3,enemyHp:30,combat:false,lastTick:Date.now(),day:1,dayProgress:0,hungerProgress:0,energyProgress:0,sleepUntil:0,sleepProgress:0,healthProgress:0,ownedGear:["starter"],equippedGear:{helmet:"starter",weapon:"starter",cape:"starter"}};
 let saved={};try{saved=JSON.parse(localStorage.getItem("knightagotchi-save")||"{}")||{}}catch(e){}
-const state={...base,...saved};let bubbleTimer;let visualSprite=null;let visualUntil=0;let animationFrame=0;let roomTimer;
+const RESET_VERSION=2;
+if(saved._resetVersion!==RESET_VERSION){saved={_resetVersion:RESET_VERSION};localStorage.removeItem("knightagotchi-save");}
+const state={...base,...saved,_resetVersion:RESET_VERSION};let bubbleTimer;let visualSprite=null;let visualUntil=0;let animationFrame=0;let roomTimer;
 function clamp(n){return Math.max(0,Math.min(100,Math.round(n)))}
 function level(){return 1+Math.floor(state.xp/35)}
 function say(text,bubble="…"){ $("message").textContent=text;$("bubble").textContent=bubble;clearTimeout(bubbleTimer);bubbleTimer=setTimeout(()=>$("bubble").textContent="…",4500)}
