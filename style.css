@@ -59,3 +59,6 @@
 
 /* Room destinations: fireplace on the left, bed on the right */
 .room-hotspot{position:absolute;z-index:5;bottom:12px;background:#1b142bbd;border:1px solid #d5a35b99;color:#f5d69c;border-radius:14px;padding:5px 9px;font:10px monospace;letter-spacing:1px;opacity:.82}.room-hotspot:active{transform:scale(.94)}.hearth-hotspot{left:5%}.bed-hotspot{right:5%}#petStage{z-index:4}
+
+/* Large, unmistakable room destination controls */
+.room-hotspot{top:72%!important;bottom:auto!important;z-index:12!important;min-width:94px;min-height:42px;padding:9px 12px!important;border:2px solid #e6bd78!important;border-radius:10px!important;background:#24172bea!important;color:#ffe1a6!important;box-shadow:0 3px 12px #08050dcc;font:bold 11px monospace!important;letter-spacing:1.2px!important;opacity:1!important;text-shadow:1px 1px #241326}.hearth-hotspot{left:4%!important}.bed-hotspot{right:4%!important}
