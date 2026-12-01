@@ -56,3 +56,6 @@
 /* Definitive movement: translate the whole character stage */
 #petStage{left:50%!important;transition:transform 1.8s cubic-bezier(.2,.7,.25,1)!important;will-change:transform}
 #petStage.walking .pet{animation:aldric-walk .25s steps(2,end) infinite alternate!important}
+
+/* Room destinations: fireplace on the left, bed on the right */
+.room-hotspot{position:absolute;z-index:5;bottom:12px;background:#1b142bbd;border:1px solid #d5a35b99;color:#f5d69c;border-radius:14px;padding:5px 9px;font:10px monospace;letter-spacing:1px;opacity:.82}.room-hotspot:active{transform:scale(.94)}.hearth-hotspot{left:5%}.bed-hotspot{right:5%}#petStage{z-index:4}
