@@ -13,7 +13,7 @@
 @keyframes aldric-sleep{0%,100%{translate:0 0}50%{translate:0 2px}}
 
 /* New illustrated refuge background */
-.pixel-scene{height:320px;background:#171526 url('./assets/chateau-des-cendres.svg') center center/cover no-repeat;image-rendering:pixelated}
+.pixel-scene{height:320px;background:#171526 url('./assets/file_0000000046e881f495e9796edcb62f36.png') center center/cover no-repeat;image-rendering:pixelated}
 .pixel-scene .moon,.pixel-scene .castle-back,.pixel-scene .window-glow,.pixel-scene .floor{display:none!important}
 .pet-stage{bottom:42px}
 .scene-caption{position:absolute;z-index:3;bottom:7px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#211523dd;border:1px solid #bd884f;border-radius:20px;padding:5px 13px;color:#e8c38b}
