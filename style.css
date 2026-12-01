@@ -26,3 +26,14 @@
 @keyframes aldric-happy{0%,100%{translate:0 0;rotate:0deg}25%{translate:0 -5px;rotate:-2deg}75%{translate:0 -3px;rotate:2deg}}
 @keyframes aldric-tired{0%,100%{translate:0 0}50%{translate:0 2px}}
 .pet-bubble{transition:transform .2s ease,opacity .2s ease}
+
+/* Aldric explores his little refuge */
+.pet-stage{transition:transform 1.15s cubic-bezier(.2,.8,.2,1)}
+.pet-stage.at-left{transform:translateX(calc(-50% - 108px))}
+.pet-stage.at-right{transform:translateX(calc(-50% + 108px))}
+.pet-stage.at-center{transform:translateX(-50%)}
+.pet-stage.at-left .pet-bubble,.pet-stage.at-right .pet-bubble{animation:bubble-pop .35s ease-out}
+@keyframes bubble-pop{0%{scale:.5;opacity:0}100%{scale:1;opacity:1}}
+.pixel-scene:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 18% 72%,#ff9b3b20,transparent 28%),radial-gradient(ellipse at 82% 75%,#f4b65b12,transparent 25%);animation:hearth-glow 3.2s ease-in-out infinite alternate}
+@keyframes hearth-glow{from{opacity:.55}to{opacity:1}}
+@media(max-width:390px){.pet-stage.at-left{transform:translateX(calc(-50% - 92px))}.pet-stage.at-right{transform:translateX(calc(-50% + 92px))}}
