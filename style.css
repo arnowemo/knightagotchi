@@ -46,3 +46,9 @@
 .pet-stage.walking .pet{animation:aldric-walk .24s steps(2,end) infinite alternate}
 @keyframes aldric-walk{from{translate:0 0}to{translate:0 -5px}}
 @media(max-width:390px){.pet-stage.at-left{transform:translateX(calc(-50% - 68px))!important}.pet-stage.at-right{transform:translateX(calc(-50% + 68px))!important}}
+
+/* Reliable character movement: animate the stage anchor itself */
+#petStage{left:50%;transform:translateX(-50%)!important;transition:left 2.2s cubic-bezier(.2,.7,.25,1)!important}
+#petStage.walking .pet{animation:aldric-walk .28s steps(2,end) infinite alternate!important}
+#petStage.at-center{left:50%}
+@keyframes aldric-walk{from{translate:0 0}to{translate:0 -7px}}
