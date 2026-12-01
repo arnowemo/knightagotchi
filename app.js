@@ -19,7 +19,7 @@ function petFrames(){
  return ["idle_1","idle_2","idle_3","idle_4"];
 }
 let wanderTimer=null;
-function moveAldric(place){const stage=$("petStage");if(!stage)return;stage.dataset.place=place;stage.style.left=place==="left"?"18%":place==="right"?"82%":"50%";stage.classList.toggle("walking",place!=="center");}
+function moveAldric(place){const stage=$("petStage"),scene=$("scene");if(!stage||!scene)return;const distance=Math.max(65,Math.min(115,scene.clientWidth*.27));const offset=place==="left"?-distance:place==="right"?distance:0;stage.dataset.place=place;stage.style.left="50%";stage.style.setProperty("transform",`translateX(calc(-50% + ${offset}px))`,"important");stage.classList.toggle("walking",place!=="center");}
 function updatePet(){
  const pet=$("pet");if(!pet)return;
  const frames=petFrames();const frame=frames[animationFrame%frames.length];
@@ -60,6 +60,6 @@ $("forestBtn").addEventListener("click",()=>{say("La forêt est encore mystérie
 function applyOffline(){const now=Date.now();const minutes=Math.max(0,Math.floor((now-(state.lastTick||now))/60000));if(minutes<1)return;const hungerLoss=Math.min(35,Math.floor(minutes/18));const energyLoss=Math.min(35,Math.floor(minutes/28));state.hunger=clamp(state.hunger-hungerLoss);state.energy=clamp(state.energy-energyLoss);state.day+=Math.floor(minutes/1440);if(state.hunger<12||state.energy<10)state.health=clamp(state.health-Math.min(18,Math.floor(minutes/180)));if(minutes>=30){$("message").textContent="Pendant ton absence, Aldric a attendu près du feu."}}
 applyOffline();render();persist();
 setInterval(()=>{animationFrame++;if(Date.now()>=visualUntil)visualSprite=null;updatePet();},520);
-function startWandering(){clearInterval(wanderTimer);let side=0;wanderTimer=setInterval(()=>{if(visualSprite&&Date.now()<visualUntil)return;side=side===0?1:0;moveAldric(side?"right":"left");setTimeout(()=>{if(!visualSprite||Date.now()>=visualUntil)moveAldric("center")},2200)},4200);}
+function startWandering(){clearInterval(wanderTimer);let side=0;const wander=()=>{if(visualSprite&&Date.now()<visualUntil)return;side=side===0?1:0;moveAldric(side?"right":"left");setTimeout(()=>{if(!visualSprite||Date.now()>=visualUntil)moveAldric("center")},2100)};setTimeout(wander,900);wanderTimer=setInterval(wander,4800);}
 startWandering();
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
