@@ -17,6 +17,7 @@ function render(){
 }
 function persist(){state.lastTick=Date.now();localStorage.setItem("knightagotchi-save",JSON.stringify(state));render()}
 function act(type){
+ const pet=$("pet");if(pet){pet.classList.remove("pet-happy","pet-sleepy");if(type==="play"||type==="feed")pet.classList.add("pet-happy");if(type==="sleep")pet.classList.add("pet-sleepy");}
  if(type==="feed"){if(!state.rations){say("La sacoche est vide. Il faudra trouver des rations.","?");return}if(state.hunger>=96){say("Il n'a pas très faim pour le moment.","☺");return}state.rations--;state.hunger=clamp(state.hunger+32);state.health=clamp(state.health+3);state.bond=clamp(state.bond+3);say("Aldric dévore sa ration avec appétit !","♥")}
  if(type==="sleep"){if(state.energy>=95){say("Aldric est déjà en pleine forme.","Zz");return}state.energy=clamp(state.energy+42);state.health=clamp(state.health+5);say("Aldric s'endort près du feu. Il reprend des forces.","Z z")}
  if(type==="play"){if(state.energy<12){say("Il est trop fatigué pour jouer. Laisse-le se reposer.","Zz");return}state.bond=clamp(state.bond+14);state.energy=clamp(state.energy-8);state.hunger=clamp(state.hunger-5);say("Vous passez un bon moment ensemble !","♥")}
