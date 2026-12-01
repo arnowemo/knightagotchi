@@ -47,12 +47,13 @@ function act(type){
  moveAldric(type==="sleep"?"bed":type==="feed"?"hearth":"center");
  if(type==="sleep"||type==="feed"){roomTimer=setTimeout(()=>moveAldric("center"),9500)}
  if(type==="feed"){if(!state.rations){say("La sacoche est vide. Il faudra trouver des rations.","?");return}if(state.hunger>=96){say("Il n'a pas très faim pour le moment.","☺");return}state.rations--;state.hunger=clamp(state.hunger+32);state.health=clamp(state.health+3);state.bond=clamp(state.bond+3);say("Aldric dévore sa ration avec appétit !","♥")}
- if(type==="sleep"){if(state.energy>=95){say("Aldric est déjà en pleine forme.","Zz");return}state.energy=clamp(state.energy+42);state.health=clamp(state.health+5);say("Aldric s'endort près du feu. Il reprend des forces.","Z z")}
+ if(type==="sleep"){if(state.energy>=95){say("Aldric est déjà en pleine forme.","Zz");return}state.energy=clamp(state.energy+42);state.health=clamp(state.health+5);say("Aldric rejoint son lit et s'endort paisiblement.","Z z")}
  if(type==="play"){if(state.energy<12){say("Il est trop fatigué pour jouer. Laisse-le se reposer.","Zz");return}state.bond=clamp(state.bond+14);state.energy=clamp(state.energy-8);state.hunger=clamp(state.hunger-5);say("Vous passez un bon moment ensemble !","♥")}
  if(type==="train"){if(state.energy<18){say("Aldric manque d'énergie pour s'entraîner.","Zz");return}state.energy=clamp(state.energy-17);state.hunger=clamp(state.hunger-8);state.xp+=7;state.bond=clamp(state.bond+2);say("Un petit entraînement réussi : +7 expérience.","⚔")}
  persist();
 }
 document.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>act(b.dataset.action)));
+$("pet").addEventListener("click",()=>{state.bond=clamp(state.bond+2);visualSprite="happy";visualUntil=Date.now()+2600;say("Aldric est content que tu viennes le voir.","♥");persist();});
 document.querySelectorAll("[data-room]").forEach(b=>b.addEventListener("click",()=>visitRoom(b.dataset.room)));
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["home","quest","bag","world"].forEach(t=>$("panel-"+t).classList.toggle("hidden",t!==b.dataset.tab));document.querySelector(".needs").classList.toggle("hidden",b.dataset.tab!=="home");document.querySelector(".care").classList.toggle("hidden",b.dataset.tab!=="home");document.querySelector(".pet-card").classList.toggle("hidden",b.dataset.tab!=="home")}));
 $("questBtn").addEventListener("click",()=>{if(state.energy<18||state.health<20){say("Aldric doit d'abord reprendre des forces.","Zz");return}state.energy=clamp(state.energy-18);state.hunger=clamp(state.hunger-10);state.combat=true;state.enemyHp=30;say("Un squelette surgit de la brume ! Aide Aldric !","!");persist()});
@@ -61,6 +62,8 @@ $("forestBtn").addEventListener("click",()=>{say("La forêt est encore mystérie
 function applyOffline(){const now=Date.now();const minutes=Math.max(0,Math.floor((now-(state.lastTick||now))/60000));if(minutes<1)return;const hungerLoss=Math.min(35,Math.floor(minutes/18));const energyLoss=Math.min(35,Math.floor(minutes/28));state.hunger=clamp(state.hunger-hungerLoss);state.energy=clamp(state.energy-energyLoss);state.day+=Math.floor(minutes/1440);if(state.hunger<12||state.energy<10)state.health=clamp(state.health-Math.min(18,Math.floor(minutes/180)));if(minutes>=30){$("message").textContent="Pendant ton absence, Aldric a attendu près du feu."}}
 applyOffline();render();persist();
 setInterval(()=>{animationFrame++;if(Date.now()>=visualUntil)visualSprite=null;updatePet();},520);
+const idleLines=[["Aldric observe les flammes danser.","✦"],["Un petit courant d’air traverse la chambre.","…"],["Aldric vérifie que son épée est toujours là.","⚔"],["Il regarde la lune par la fenêtre.","☾"]];
+setInterval(()=>{if(!visualSprite||Date.now()>=visualUntil){const line=idleLines[Math.floor(Math.random()*idleLines.length)];$("bubble").textContent=line[1];$("message").textContent=line[0];}},19000);
 function startWandering(){clearInterval(wanderTimer);let destination=0;const stops=["hearth","bed","center"];const wander=()=>{if(visualSprite&&Date.now()<visualUntil)return;moveAldric(stops[destination]);destination=(destination+1)%stops.length;};setTimeout(wander,1800);wanderTimer=setInterval(wander,7200);}
 function visitRoom(place){clearTimeout(roomTimer);visualSprite=null;moveAldric(place);say(place==="bed"?"Aldric rejoint son coin repos.":"Aldric vient se réchauffer près du feu.",place==="bed"?"Zz":"♥");}
 startWandering();
