@@ -94,3 +94,14 @@
 
 /* Compact room controls: visible, discreet, and off the main character */
 .room-hotspot{display:grid!important;place-items:center;top:auto!important;bottom:10px!important;z-index:12!important;min-width:54px!important;width:54px!important;min-height:25px!important;height:25px!important;padding:3px 6px!important;border:1px solid #e6bd78cc!important;border-radius:7px!important;background:#24172bd9!important;color:#ffe1a6!important;box-shadow:0 2px 6px #08050d88!important;font:bold 9px monospace!important;letter-spacing:1px!important;opacity:.94!important;text-shadow:1px 1px #241326}.hearth-hotspot{left:9px!important}.bed-hotspot{right:9px!important}
+
+/* Equipment workshop and visible character cosmetics */
+.gear-heading{color:var(--gold);font-size:14px;margin:18px 0 8px}
+.gear-list{display:grid;gap:8px;margin-top:10px}
+.gear-item{display:flex;align-items:center;gap:9px;padding:9px;background:#302437;border:1px solid #594458;border-radius:9px}
+.gear-icon{width:34px;height:34px;display:grid;place-items:center;background:#443044;border-radius:8px;font-size:19px;flex-shrink:0}
+.gear-copy{flex:1;min-width:0}.gear-copy b{display:block;color:#f0dfd6;font-size:12px}.gear-copy small{display:block;color:var(--muted);font-size:10px;margin-top:3px;line-height:1.3}.gear-copy em{display:block;color:var(--gold);font:9px monospace;font-style:normal;margin-top:4px;letter-spacing:.6px}
+.gear-item button{font:10px monospace;padding:7px 8px;white-space:nowrap}.gear-item button:disabled{opacity:.6}
+#pet.gear-helmet:before{content:"";position:absolute;z-index:5;left:27%;top:-5px;width:47%;height:17%;border:3px solid #d5a45f;border-bottom:5px solid #805338;border-radius:7px 7px 2px 2px;background:linear-gradient(90deg,#7a563d,#d9ad68 45%,#8d603d);box-shadow:0 -4px 0 #e7c68b}
+#pet.gear-weapon:after{content:"";position:absolute;z-index:5;right:-4%;top:48%;width:9%;height:43%;background:linear-gradient(90deg,#777d8c,#f0e5c7,#7c8290);border:1px solid #4d4651;box-shadow:0 0 0 2px #8e673e;transform:rotate(-18deg);transform-origin:top center}
+#pet.gear-cape{filter:drop-shadow(3px 5px 0 #17111e) sepia(.25) saturate(1.35)}
