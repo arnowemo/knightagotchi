@@ -89,3 +89,5 @@
 .need-info .track{overflow:hidden}
 .need-info .track i{transition:width .5s ease}
 #message{transition:opacity .25s ease}
+
+.need-hint{display:block;margin-top:3px;color:#b9a7bc;font:10px monospace;letter-spacing:.2px}
