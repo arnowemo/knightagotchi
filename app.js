@@ -19,7 +19,7 @@ function petFrames(){
  return ["idle_1","idle_2","idle_3","idle_4"];
 }
 let wanderTimer=null;
-function moveAldric(place){const stage=$("petStage"),scene=$("scene");if(!stage||!scene)return;const distance=Math.max(72,Math.min(150,scene.clientWidth*.31));const offset=place==="hearth"||place==="left"?-distance:place==="bed"||place==="right"?distance:0;stage.dataset.place=place;stage.style.left="50%";stage.style.setProperty("transform",`translateX(calc(-50% + ${offset}px))`,"important");stage.classList.toggle("walking",place!=="center");const label=$("placeLabel");if(label)label.textContent=place==="hearth"||place==="left"?"PRÈS DE LA CHEMINÉE":place==="bed"||place==="right"?"PRÈS DU LIT":"TON PETIT REFUGE";}
+function moveAldric(place){const stage=$("petStage"),scene=$("scene");if(!stage||!scene)return;const distance=Math.max(72,Math.min(150,scene.clientWidth*.31));const offset=place==="hearth"||place==="left"?-distance:place==="bed"||place==="right"?distance:0;stage.dataset.place=place;stage.style.left="50%";stage.style.setProperty("transform",`translateX(calc(-50% + ${offset}px))`,"important");stage.classList.toggle("walking",place!=="center");const label=$("placeLabel");if(label)label.textContent=place==="hearth"||place==="left"?"PRÈS DE LA CHEMINÉE":place==="bed"||place==="right"?"COIN REPOS":"TON PETIT REFUGE";}
 function updatePet(){
  const pet=$("pet");if(!pet)return;
  const frames=petFrames();const frame=frames[animationFrame%frames.length];
@@ -62,6 +62,6 @@ function applyOffline(){const now=Date.now();const minutes=Math.max(0,Math.floor
 applyOffline();render();persist();
 setInterval(()=>{animationFrame++;if(Date.now()>=visualUntil)visualSprite=null;updatePet();},520);
 function startWandering(){clearInterval(wanderTimer);let destination=0;const stops=["hearth","bed","center"];const wander=()=>{if(visualSprite&&Date.now()<visualUntil)return;moveAldric(stops[destination]);destination=(destination+1)%stops.length;};setTimeout(wander,1800);wanderTimer=setInterval(wander,7200);}
-function visitRoom(place){clearTimeout(roomTimer);visualSprite=null;moveAldric(place);say(place==="bed"?"Aldric rejoint son petit lit.":"Aldric vient se réchauffer près du feu.",place==="bed"?"Zz":"♥");}
+function visitRoom(place){clearTimeout(roomTimer);visualSprite=null;moveAldric(place);say(place==="bed"?"Aldric rejoint son coin repos.":"Aldric vient se réchauffer près du feu.",place==="bed"?"Zz":"♥");}
 startWandering();
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
