@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id);
-const base={health:100,hunger:76,energy:82,bond:20,xp:0,gold:10,potions:2,rations:3,enemyHp:30,combat:false,lastTick:Date.now(),day:1};
+const base={health:100,hunger:76,energy:82,bond:20,xp:0,gold:10,potions:2,rations:3,enemyHp:30,combat:false,lastTick:Date.now(),day:1,dayProgress:0,hungerProgress:0,energyProgress:0,healthProgress:0};
 let saved={};try{saved=JSON.parse(localStorage.getItem("knightagotchi-save")||"{}")||{}}catch(e){}
 const state={...base,...saved};let bubbleTimer;let visualSprite=null;let visualUntil=0;let animationFrame=0;let roomTimer;
 function clamp(n){return Math.max(0,Math.min(100,Math.round(n)))}
@@ -39,7 +39,7 @@ function render(){
  const mood=state.health<30?"Il ne se sent pas très bien…":state.hunger<25?"Son ventre gargouille.":state.energy<20?"Il pique du nez.":state.bond>65?"Il est heureux de te retrouver !":state.bond>35?"Il semble apprécier ta présence.":"Il attend un peu d'attention.";
  $("mood").textContent=mood;
 }
-function persist(){state.lastTick=Date.now();localStorage.setItem("knightagotchi-save",JSON.stringify(state));render()}
+function persist(){localStorage.setItem("knightagotchi-save",JSON.stringify(state));render()}
 function act(type){
  visualSprite=type==="sleep"?"sleep":type==="play"?"happy":type==="feed"?"feed":type==="train"?"train":null;
  visualUntil=Date.now()+6500;
@@ -59,8 +59,30 @@ document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{doc
 $("questBtn").addEventListener("click",()=>{if(state.energy<18||state.health<20){say("Aldric doit d'abord reprendre des forces.","Zz");return}state.energy=clamp(state.energy-18);state.hunger=clamp(state.hunger-10);state.combat=true;state.enemyHp=30;say("Un squelette surgit de la brume ! Aide Aldric !","!");persist()});
 $("attackBtn").addEventListener("click",()=>{if(!state.combat)return;state.enemyHp=Math.max(0,state.enemyHp-12);if(state.enemyHp===0){state.combat=false;state.xp+=15;state.gold+=6;state.rations++;state.bond=clamp(state.bond+5);say("Victoire ! Aldric rapporte des pièces et une ration.","★")}else{state.health=clamp(state.health-8);say("Le squelette riposte. Encourage Aldric !","!");if(state.health===0){state.combat=false;state.health=35;say("Aldric est rentré au refuge, épuisé. Repose-le.","Zz")}}persist()});
 $("forestBtn").addEventListener("click",()=>{say("La forêt est encore mystérieuse. Les expéditions arrivent bientôt.","✦")});
-function applyOffline(){const now=Date.now();const minutes=Math.max(0,Math.floor((now-(state.lastTick||now))/60000));if(minutes<1)return;const hungerLoss=Math.min(35,Math.floor(minutes/18));const energyLoss=Math.min(35,Math.floor(minutes/28));state.hunger=clamp(state.hunger-hungerLoss);state.energy=clamp(state.energy-energyLoss);state.day+=Math.floor(minutes/1440);if(state.hunger<12||state.energy<10)state.health=clamp(state.health-Math.min(18,Math.floor(minutes/180)));if(minutes>=30){$("message").textContent="Pendant ton absence, Aldric a attendu près du feu."}}
-applyOffline();render();persist();
+function applyElapsed(now=Date.now()){
+ const elapsed=Math.max(0,Math.min(7*24*60*60*1000,now-(state.lastTick||now)));
+ if(elapsed<1000)return;
+ const minutes=elapsed/60000;
+ state.hungerProgress=(state.hungerProgress||0)+minutes;
+ state.energyProgress=(state.energyProgress||0)+minutes;
+ state.dayProgress=(state.dayProgress||0)+minutes;
+ const hungerLoss=Math.floor(state.hungerProgress/18);state.hungerProgress%=18;
+ const energyLoss=Math.floor(state.energyProgress/28);state.energyProgress%=28;
+ state.hunger=clamp(state.hunger-hungerLoss);
+ state.energy=clamp(state.energy-energyLoss);
+ const days=Math.floor(state.dayProgress/1440);state.dayProgress%=1440;state.day+=days;
+ if(state.hunger<12||state.energy<10){state.healthProgress=(state.healthProgress||0)+minutes;const loss=Math.floor(state.healthProgress/180);state.healthProgress%=180;state.health=clamp(state.health-loss)}else{state.healthProgress=0}
+ state.lastTick=now;
+ if(minutes>=30){$("message").textContent="Pendant ton absence, Aldric a attendu près du feu."}
+ localStorage.setItem("knightagotchi-save",JSON.stringify(state));
+}
+function updateClock(){
+ const hour=new Date().getHours();
+ $("weather").textContent=hour<6?"☾ NUIT CALME":hour<11?"☀ AUBE PAISIBLE":hour<18?"✦ JOUR TRANQUILLE":hour<21?"☀ CRÉPUSCULE":"☾ NUIT CALME";
+}
+
+applyElapsed();updateClock();render();persist();
+setInterval(()=>{applyElapsed();updateClock();render();},60000);
 setInterval(()=>{animationFrame++;if(Date.now()>=visualUntil)visualSprite=null;updatePet();},520);
 const idleLines=[["Aldric observe les flammes danser.","✦"],["Un petit courant d’air traverse la chambre.","…"],["Aldric vérifie que son épée est toujours là.","⚔"],["Il regarde la lune par la fenêtre.","☾"]];
 setInterval(()=>{if(!visualSprite||Date.now()>=visualUntil){const line=idleLines[Math.floor(Math.random()*idleLines.length)];$("bubble").textContent=line[1];$("message").textContent=line[0];}},19000);
