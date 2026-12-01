@@ -69,3 +69,15 @@
 .hearth-hotspot{left:5%!important;}
 .bed-hotspot{right:5%!important;}
 @media(max-width:390px){.pixel-scene{height:auto!important;min-height:0!important;}}
+
+/* More expressive companion reactions */
+#pet{cursor:pointer;transform-origin:50% 85%;touch-action:manipulation}
+#pet.pet-happy{animation:aldric-delighted .42s steps(2,end) 5!important}
+#pet.pet-sleeping{animation:aldric-doze 2.4s ease-in-out infinite!important}
+#pet.pet-needs{animation:aldric-weary 2.8s ease-in-out infinite!important}
+#petStage.walking #pet{animation:aldric-walk .25s steps(2,end) infinite alternate!important}
+@keyframes aldric-delighted{0%,100%{translate:0 0;rotate:0deg}25%{translate:0 -9px;rotate:-5deg}50%{translate:0 -2px;rotate:4deg}75%{translate:0 -7px;rotate:-2deg}}
+@keyframes aldric-doze{0%,100%{translate:0 0;scale:1}50%{translate:0 3px;scale:.98}}
+@keyframes aldric-weary{0%,100%{translate:0 0}50%{translate:0 3px}}
+.bubble-show{animation:bubble-pop .22s ease-out}
+#pet:active{filter:brightness(1.25) drop-shadow(2px 4px 0 #17111e)}
