@@ -146,3 +146,9 @@ footer small{font-size:7px}
 .hidden{display:none!important}
 @media(max-height:760px){.pixel-scene{aspect-ratio:16/7.8!important}.pet-stage{transform:scale(.72);bottom:24px}.needs{padding:7px 9px}.need{margin:3px 0}.care{padding:7px 9px}.care-btn{padding:5px 3px}}
 @media(max-width:390px){.app{padding-left:9px;padding-right:9px}.tabs{margin-left:-9px;margin-right:-9px}.logo{font-size:16px}.section-title small{font-size:8px}}
+
+/* Equipment overlay correction: anchor the bronze helmet to the actual head */
+#pet.gear-helmet:before{display:none!important}
+#pet.gear-helmet .pet-head{position:absolute;overflow:visible}
+#pet.gear-helmet .pet-head:before{content:"";position:absolute;z-index:6;left:-5px;top:-7px;width:calc(100% + 10px);height:13px;border:2px solid #e3bd78;border-bottom:3px solid #79502e;border-radius:8px 8px 3px 3px;background:linear-gradient(90deg,#79502f 0%,#d9aa5c 25%,#f0d18a 48%,#a56e39 75%,#68452f 100%);box-shadow:0 -2px 0 #f2d89b,0 2px 0 #4d3440}
+#pet.gear-helmet .pet-head:after{content:"";position:absolute;z-index:6;left:-7px;top:3px;width:calc(100% + 14px);height:4px;border:1px solid #e2bd78;border-radius:3px;background:linear-gradient(90deg,#68452f,#d5a45f 45%,#76502f)}
