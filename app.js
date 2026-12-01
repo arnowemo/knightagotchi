@@ -19,7 +19,7 @@ function petFrames(){
  return ["idle_1","idle_2","idle_3","idle_4"];
 }
 let wanderTimer=null;
-function moveAldric(place){const stage=$("petStage"),scene=$("scene");if(!stage||!scene)return;const distance=Math.max(65,Math.min(115,scene.clientWidth*.27));const offset=place==="left"?-distance:place==="right"?distance:0;stage.dataset.place=place;stage.style.left="50%";stage.style.setProperty("transform",`translateX(calc(-50% + ${offset}px))`,"important");stage.classList.toggle("walking",place!=="center");}
+function moveAldric(place){const stage=$("petStage"),scene=$("scene");if(!stage||!scene)return;const distance=Math.max(72,Math.min(150,scene.clientWidth*.31));const offset=place==="hearth"||place==="left"?-distance:place==="bed"||place==="right"?distance:0;stage.dataset.place=place;stage.style.left="50%";stage.style.setProperty("transform",`translateX(calc(-50% + ${offset}px))`,"important");stage.classList.toggle("walking",place!=="center");const label=$("placeLabel");if(label)label.textContent=place==="hearth"||place==="left"?"PRÈS DE LA CHEMINÉE":place==="bed"||place==="right"?"PRÈS DU LIT":"TON PETIT REFUGE";}
 function updatePet(){
  const pet=$("pet");if(!pet)return;
  const frames=petFrames();const frame=frames[animationFrame%frames.length];
@@ -44,7 +44,7 @@ function act(type){
  visualSprite=type==="sleep"?"sleep":type==="play"?"happy":type==="feed"?"feed":type==="train"?"train":null;
  visualUntil=Date.now()+6500;
  clearTimeout(roomTimer);
- moveAldric(type==="sleep"?"right":type==="feed"?"left":"center");
+ moveAldric(type==="sleep"?"bed":type==="feed"?"hearth":"center");
  if(type==="sleep"||type==="feed"){roomTimer=setTimeout(()=>moveAldric("center"),9500)}
  if(type==="feed"){if(!state.rations){say("La sacoche est vide. Il faudra trouver des rations.","?");return}if(state.hunger>=96){say("Il n'a pas très faim pour le moment.","☺");return}state.rations--;state.hunger=clamp(state.hunger+32);state.health=clamp(state.health+3);state.bond=clamp(state.bond+3);say("Aldric dévore sa ration avec appétit !","♥")}
  if(type==="sleep"){if(state.energy>=95){say("Aldric est déjà en pleine forme.","Zz");return}state.energy=clamp(state.energy+42);state.health=clamp(state.health+5);say("Aldric s'endort près du feu. Il reprend des forces.","Z z")}
@@ -53,6 +53,7 @@ function act(type){
  persist();
 }
 document.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>act(b.dataset.action)));
+document.querySelectorAll("[data-room]").forEach(b=>b.addEventListener("click",()=>visitRoom(b.dataset.room)));
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["home","quest","bag","world"].forEach(t=>$("panel-"+t).classList.toggle("hidden",t!==b.dataset.tab));document.querySelector(".needs").classList.toggle("hidden",b.dataset.tab!=="home");document.querySelector(".care").classList.toggle("hidden",b.dataset.tab!=="home");document.querySelector(".pet-card").classList.toggle("hidden",b.dataset.tab!=="home")}));
 $("questBtn").addEventListener("click",()=>{if(state.energy<18||state.health<20){say("Aldric doit d'abord reprendre des forces.","Zz");return}state.energy=clamp(state.energy-18);state.hunger=clamp(state.hunger-10);state.combat=true;state.enemyHp=30;say("Un squelette surgit de la brume ! Aide Aldric !","!");persist()});
 $("attackBtn").addEventListener("click",()=>{if(!state.combat)return;state.enemyHp=Math.max(0,state.enemyHp-12);if(state.enemyHp===0){state.combat=false;state.xp+=15;state.gold+=6;state.rations++;state.bond=clamp(state.bond+5);say("Victoire ! Aldric rapporte des pièces et une ration.","★")}else{state.health=clamp(state.health-8);say("Le squelette riposte. Encourage Aldric !","!");if(state.health===0){state.combat=false;state.health=35;say("Aldric est rentré au refuge, épuisé. Repose-le.","Zz")}}persist()});
@@ -60,6 +61,7 @@ $("forestBtn").addEventListener("click",()=>{say("La forêt est encore mystérie
 function applyOffline(){const now=Date.now();const minutes=Math.max(0,Math.floor((now-(state.lastTick||now))/60000));if(minutes<1)return;const hungerLoss=Math.min(35,Math.floor(minutes/18));const energyLoss=Math.min(35,Math.floor(minutes/28));state.hunger=clamp(state.hunger-hungerLoss);state.energy=clamp(state.energy-energyLoss);state.day+=Math.floor(minutes/1440);if(state.hunger<12||state.energy<10)state.health=clamp(state.health-Math.min(18,Math.floor(minutes/180)));if(minutes>=30){$("message").textContent="Pendant ton absence, Aldric a attendu près du feu."}}
 applyOffline();render();persist();
 setInterval(()=>{animationFrame++;if(Date.now()>=visualUntil)visualSprite=null;updatePet();},520);
-function startWandering(){clearInterval(wanderTimer);let side=0;const wander=()=>{if(visualSprite&&Date.now()<visualUntil)return;side=side===0?1:0;moveAldric(side?"right":"left");setTimeout(()=>{if(!visualSprite||Date.now()>=visualUntil)moveAldric("center")},2100)};setTimeout(wander,900);wanderTimer=setInterval(wander,4800);}
+function startWandering(){clearInterval(wanderTimer);let destination=0;const stops=["hearth","bed","center"];const wander=()=>{if(visualSprite&&Date.now()<visualUntil)return;moveAldric(stops[destination]);destination=(destination+1)%stops.length;};setTimeout(wander,1800);wanderTimer=setInterval(wander,7200);}
+function visitRoom(place){clearTimeout(roomTimer);visualSprite=null;moveAldric(place);say(place==="bed"?"Aldric rejoint son petit lit.":"Aldric vient se réchauffer près du feu.",place==="bed"?"Zz":"♥");}
 startWandering();
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
