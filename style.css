@@ -184,3 +184,7 @@ footer small{font-size:7px}
 }
 #pet.gear-helmet:after{content:none!important;display:none!important}
 #pet.gear-helmet .pet-head:before,#pet.gear-helmet .pet-head:after{content:none!important;display:none!important}
+
+/* v29: dedicated equipment layer for the bronze helmet */
+#pet .helmet-overlay{position:absolute!important;z-index:30!important;left:17%!important;top:-8%!important;width:68%!important;height:38%!important;object-fit:contain!important;pointer-events:none!important;image-rendering:pixelated!important;filter:drop-shadow(1px 2px 0 #211522)!important}
+#pet .helmet-overlay[hidden]{display:none!important}
