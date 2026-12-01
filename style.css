@@ -172,3 +172,15 @@ footer small{font-size:7px}
 
 /* v27: remove the temporary CSS helmet; keep Aldric's original sprite clean */
 #pet.gear-helmet:before,#pet.gear-helmet:after{content:none!important;display:none!important}
+
+
+/* v28: use the real bronze helmet artwork as an equipment overlay */
+#pet.gear-helmet{position:absolute!important;overflow:visible!important}
+#pet.gear-helmet:before{
+ content:""!important;display:block!important;position:absolute!important;z-index:10!important;
+ left:8%!important;top:-2%!important;width:84%!important;height:43%!important;
+ background:url("./assets/aldric/aldric-bronze-helmet.png") center center/contain no-repeat!important;
+ border:0!important;box-shadow:none!important;clip-path:none!important;
+}
+#pet.gear-helmet:after{content:none!important;display:none!important}
+#pet.gear-helmet .pet-head:before,#pet.gear-helmet .pet-head:after{content:none!important;display:none!important}
