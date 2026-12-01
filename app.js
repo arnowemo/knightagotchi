@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id);
 const base={health:100,hunger:76,energy:82,bond:20,xp:0,gold:10,potions:2,rations:3,enemyHp:30,combat:false,lastTick:Date.now(),day:1};
 let saved={};try{saved=JSON.parse(localStorage.getItem("knightagotchi-save")||"{}")||{}}catch(e){}
-const state={...base,...saved};let bubbleTimer;let visualSprite=null;let visualUntil=0;let animationFrame=0;
+const state={...base,...saved};let bubbleTimer;let visualSprite=null;let visualUntil=0;let animationFrame=0;let roomTimer;
 function clamp(n){return Math.max(0,Math.min(100,Math.round(n)))}
 function level(){return 1+Math.floor(state.xp/35)}
 function say(text,bubble="…"){ $("message").textContent=text;$("bubble").textContent=bubble;clearTimeout(bubbleTimer);bubbleTimer=setTimeout(()=>$("bubble").textContent="…",4500)}
@@ -18,6 +18,7 @@ function petFrames(){
  if(state.bond<20)return ["sad"];
  return ["idle_1","idle_2","idle_3","idle_4"];
 }
+function moveAldric(place){const stage=$("petStage");if(!stage)return;stage.classList.remove("at-left","at-right","at-center");stage.classList.add(place==="left"?"at-left":place==="right"?"at-right":"at-center");}
 function updatePet(){
  const pet=$("pet");if(!pet)return;
  const frames=petFrames();const frame=frames[animationFrame%frames.length];
@@ -41,6 +42,9 @@ function persist(){state.lastTick=Date.now();localStorage.setItem("knightagotchi
 function act(type){
  visualSprite=type==="sleep"?"sleep":type==="play"?"happy":type==="feed"?"feed":type==="train"?"train":null;
  visualUntil=Date.now()+6500;
+ clearTimeout(roomTimer);
+ moveAldric(type==="sleep"?"right":type==="feed"?"left":"center");
+ if(type==="sleep"||type==="feed"){roomTimer=setTimeout(()=>moveAldric("center"),9500)}
  if(type==="feed"){if(!state.rations){say("La sacoche est vide. Il faudra trouver des rations.","?");return}if(state.hunger>=96){say("Il n'a pas très faim pour le moment.","☺");return}state.rations--;state.hunger=clamp(state.hunger+32);state.health=clamp(state.health+3);state.bond=clamp(state.bond+3);say("Aldric dévore sa ration avec appétit !","♥")}
  if(type==="sleep"){if(state.energy>=95){say("Aldric est déjà en pleine forme.","Zz");return}state.energy=clamp(state.energy+42);state.health=clamp(state.health+5);say("Aldric s'endort près du feu. Il reprend des forces.","Z z")}
  if(type==="play"){if(state.energy<12){say("Il est trop fatigué pour jouer. Laisse-le se reposer.","Zz");return}state.bond=clamp(state.bond+14);state.energy=clamp(state.energy-8);state.hunger=clamp(state.hunger-5);say("Vous passez un bon moment ensemble !","♥")}
@@ -55,4 +59,5 @@ $("forestBtn").addEventListener("click",()=>{say("La forêt est encore mystérie
 function applyOffline(){const now=Date.now();const minutes=Math.max(0,Math.floor((now-(state.lastTick||now))/60000));if(minutes<1)return;const hungerLoss=Math.min(35,Math.floor(minutes/18));const energyLoss=Math.min(35,Math.floor(minutes/28));state.hunger=clamp(state.hunger-hungerLoss);state.energy=clamp(state.energy-energyLoss);state.day+=Math.floor(minutes/1440);if(state.hunger<12||state.energy<10)state.health=clamp(state.health-Math.min(18,Math.floor(minutes/180)));if(minutes>=30){$("message").textContent="Pendant ton absence, Aldric a attendu près du feu."}}
 applyOffline();render();persist();
 setInterval(()=>{animationFrame++;if(Date.now()>=visualUntil)visualSprite=null;updatePet();},520);
+setInterval(()=>{if(visualSprite&&Date.now()<visualUntil)return;moveAldric(Math.random()<.5?"left":"right");setTimeout(()=>moveAldric("center"),4200)},22000);
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
