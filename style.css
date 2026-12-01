@@ -3,3 +3,11 @@
 
 /* Sprite presentation fix */
 .pet{width:56px;height:84px;left:30px;bottom:25px;mix-blend-mode:screen;background-size:contain;background-position:center bottom;filter:drop-shadow(2px 3px 0 #17111e)}
+
+/* Aldric transparent pixel-art sprites */
+.pet{width:96px;height:128px;left:50%;bottom:16px;transform:translateX(-50%);background-repeat:no-repeat;background-position:center bottom;background-size:contain;image-rendering:pixelated;mix-blend-mode:normal;filter:drop-shadow(2px 3px 0 #17111e);animation:aldric-idle 2.4s steps(2,end) infinite}
+.pet>*{display:none!important}
+.pet-stage{width:150px;height:158px;bottom:40px}
+@keyframes aldric-idle{0%,100%{translate:0 0}50%{translate:0 -3px}}
+.pet.pet-sleeping{animation:aldric-sleep 2.8s ease-in-out infinite}
+@keyframes aldric-sleep{0%,100%{translate:0 0}50%{translate:0 2px}}
