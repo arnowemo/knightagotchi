@@ -52,3 +52,7 @@
 #petStage.walking .pet{animation:aldric-walk .28s steps(2,end) infinite alternate!important}
 #petStage.at-center{left:50%}
 @keyframes aldric-walk{from{translate:0 0}to{translate:0 -7px}}
+
+/* Definitive movement: translate the whole character stage */
+#petStage{left:50%!important;transition:transform 1.8s cubic-bezier(.2,.7,.25,1)!important;will-change:transform}
+#petStage.walking .pet{animation:aldric-walk .25s steps(2,end) infinite alternate!important}
