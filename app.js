@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id);
-const base={health:100,hunger:76,energy:82,bond:20,xp:0,gold:10,potions:2,rations:3,enemyHp:30,combat:false,lastTick:Date.now(),day:1,dayProgress:0,hungerProgress:0,energyProgress:0,sleepUntil:0,sleepProgress:0,healthProgress:0};
+const base={health:100,hunger:76,energy:82,bond:20,xp:0,gold:10,potions:2,rations:3,enemyHp:30,combat:false,lastTick:Date.now(),day:1,dayProgress:0,hungerProgress:0,energyProgress:0,sleepUntil:0,sleepProgress:0,healthProgress:0,ownedGear:["starter"],equippedGear:{helmet:"starter",weapon:"starter",cape:"starter"}};
 let saved={};try{saved=JSON.parse(localStorage.getItem("knightagotchi-save")||"{}")||{}}catch(e){}
 const state={...base,...saved};let bubbleTimer;let visualSprite=null;let visualUntil=0;let animationFrame=0;let roomTimer;
 function clamp(n){return Math.max(0,Math.min(100,Math.round(n)))}
@@ -30,6 +30,7 @@ function updatePet(){
 }
 function render(){
  updatePet();
+ renderGear();
  const sleeping=Date.now()<(state.sleepUntil||0);const hint=$("energyHint");if(hint)hint.textContent=sleeping?"Aldric dort — récupération progressive":`Prochaine baisse dans ${Math.max(1,Math.ceil(28-(state.energyProgress||0)))} min`;
  for(const k of ["health","hunger","energy","bond"]){$(k+"Val").textContent=state[k]+"%";$(k+"Bar").style.width=state[k]+"%"}
  $("level").textContent=level();$("gold").textContent=state.gold;$("potions").textContent=state.potions;$("rations").textContent=state.rations;
@@ -60,6 +61,28 @@ document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{doc
 $("questBtn").addEventListener("click",()=>{if(state.energy<18||state.health<20){say("Aldric doit d'abord reprendre des forces.","Zz");return}state.energy=clamp(state.energy-18);state.hunger=clamp(state.hunger-10);state.combat=true;state.enemyHp=30;say("Un squelette surgit de la brume ! Aide Aldric !","!");persist()});
 $("attackBtn").addEventListener("click",()=>{if(!state.combat)return;state.enemyHp=Math.max(0,state.enemyHp-12);if(state.enemyHp===0){state.combat=false;state.xp+=15;state.gold+=6;state.rations++;state.bond=clamp(state.bond+5);say("Victoire ! Aldric rapporte des pièces et une ration.","★")}else{state.health=clamp(state.health-8);say("Le squelette riposte. Encourage Aldric !","!");if(state.health===0){state.combat=false;state.health=35;say("Aldric est rentré au refuge, épuisé. Repose-le.","Zz")}}persist()});
 $("forestBtn").addEventListener("click",()=>{say("La forêt est encore mystérieuse. Les expéditions arrivent bientôt.","✦")});
+
+const gearCatalog=[
+ {id:"bronze_helm",slot:"helmet",name:"Heaume de bronze",icon:"🪖",cost:8,desc:"Un casque ancien, solide et patiné."},
+ {id:"steel_blade",slot:"weapon",name:"Lame d’acier",icon:"⚔️",cost:12,desc:"Une épée mieux équilibrée."},
+ {id:"crimson_cape",slot:"cape",name:"Cape cramoisie",icon:"🧣",cost:10,desc:"Une cape rouge aux reflets grenat."}
+];
+function renderGear(){
+ const list=$("gearList");if(!list)return;
+ list.innerHTML=gearCatalog.map(g=>{
+  const owned=(state.ownedGear||[]).includes(g.id),equipped=state.equippedGear?.[g.slot]===g.id;
+  return `<div class="gear-item"><span class="gear-icon">${g.icon}</span><div class="gear-copy"><b>${g.name}</b><small>${g.desc}</small><em>${equipped?"ÉQUIPÉ":owned?"DANS LA SACOCHE":g.cost+" pièces"}</em></div><button type="button" data-gear="${g.id}" ${equipped?"disabled":!owned&&state.gold<g.cost?"disabled":""}>${equipped?"Porté":owned?"Équiper":"Acheter"}</button></div>`;
+ }).join("");
+ const pet=$("pet");if(pet){for(const slot of ["helmet","weapon","cape"]){pet.classList.toggle("gear-"+slot,(state.equippedGear?.[slot]||"starter")!=="starter");}}
+}
+$("gearList")?.addEventListener("click",e=>{
+ const button=e.target.closest("[data-gear]");if(!button)return;
+ const item=gearCatalog.find(g=>g.id===button.dataset.gear);if(!item)return;
+ state.ownedGear=state.ownedGear||["starter"];state.equippedGear=state.equippedGear||{helmet:"starter",weapon:"starter",cape:"starter"};
+ if(!state.ownedGear.includes(item.id)){if(state.gold<item.cost){say("Il manque quelques pièces à Aldric.","🪙");return;}state.gold-=item.cost;state.ownedGear.push(item.id);say(item.name+" ajouté à la sacoche !","★");}
+ state.equippedGear[item.slot]=item.id;say(item.name+" équipé !","⚔");persist();
+});
+
 function applyElapsed(now=Date.now()){
  const elapsed=Math.max(0,Math.min(7*24*60*60*1000,now-(state.lastTick||now)));
  if(elapsed<1000)return;
