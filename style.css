@@ -105,3 +105,44 @@
 #pet.gear-helmet:before{content:"";position:absolute;z-index:5;left:27%;top:-5px;width:47%;height:17%;border:3px solid #d5a45f;border-bottom:5px solid #805338;border-radius:7px 7px 2px 2px;background:linear-gradient(90deg,#7a563d,#d9ad68 45%,#8d603d);box-shadow:0 -4px 0 #e7c68b}
 #pet.gear-weapon:after{content:"";position:absolute;z-index:5;right:-4%;top:48%;width:9%;height:43%;background:linear-gradient(90deg,#777d8c,#f0e5c7,#7c8290);border:1px solid #4d4651;box-shadow:0 0 0 2px #8e673e;transform:rotate(-18deg);transform-origin:top center}
 #pet.gear-cape{filter:drop-shadow(3px 5px 0 #17111e) sepia(.25) saturate(1.35)}
+
+/* Compact single-screen dashboard + always-visible navigation */
+.app{padding:10px 12px calc(76px + env(safe-area-inset-bottom))}
+.header{margin:2px 2px 8px;min-height:38px}
+.logo{font-size:18px;letter-spacing:2.4px}
+.tabs{position:sticky;top:0;z-index:30;background:#17121eef;backdrop-filter:blur(12px);margin:0 -12px 9px;padding:5px 8px 7px;border-top:1px solid #49384d;border-bottom:1px solid #49384d;justify-content:space-around}
+.tab{flex:1;padding:3px 4px;font-size:10px}
+.tab span{font-size:17px;margin-bottom:1px}
+.pet-card,.needs,.care,.panel{margin-bottom:8px;border-radius:11px}
+.scene-top{height:27px;font-size:9px}
+.pixel-scene{height:auto!important;aspect-ratio:16/8.5!important}
+.pet-stage{transform:scale(.82);transform-origin:bottom center;bottom:30px}
+.scene-caption{font-size:8px;padding:4px 10px}
+.pet-footer{padding:8px 12px}
+.pet-footer strong{font-size:13px}
+.pet-footer small{font-size:10px;margin-top:3px}
+.needs{padding:9px 11px}
+.section-title{margin-bottom:7px}
+.section-title>span{font-size:9px}
+.section-title small{font-size:9px}
+.needs{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+.needs>.section-title{grid-column:1/-1}
+.need{gap:7px;margin:5px 0}
+.need-icon{width:27px;height:27px;font-size:14px}
+.need-info label{font-size:11px}
+.need-info label b{font-size:10px}
+.need-hint{font-size:8px;margin-top:1px}
+.track{height:6px;margin-top:4px}
+.care{padding:9px 11px}
+.care-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.care-btn{padding:7px 5px;gap:3px;text-align:center;justify-items:center}
+.care-btn span{font-size:17px}
+.care-btn b{font-size:10px}
+.care-btn small{font-size:8px;line-height:1.15}
+footer{padding:3px;font-size:10px}
+footer small{font-size:7px}
+.panel{max-height:calc(100dvh - 150px);overflow-y:auto;padding:13px}
+.panel:not(.hidden){display:block}
+.hidden{display:none!important}
+@media(max-height:760px){.pixel-scene{aspect-ratio:16/7.8!important}.pet-stage{transform:scale(.72);bottom:24px}.needs{padding:7px 9px}.need{margin:3px 0}.care{padding:7px 9px}.care-btn{padding:5px 3px}}
+@media(max-width:390px){.app{padding-left:9px;padding-right:9px}.tabs{margin-left:-9px;margin-right:-9px}.logo{font-size:16px}.section-title small{font-size:8px}}
