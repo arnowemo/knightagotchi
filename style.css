@@ -169,3 +169,6 @@ footer small{font-size:7px}
  background:linear-gradient(90deg,#68452f,#d9aa62 28%,#f2d89b 50%,#d9aa62 72%,#68452f);
  border:1px solid #5b3e2d;border-radius:1px;
 }
+
+/* v27: remove the temporary CSS helmet; keep Aldric's original sprite clean */
+#pet.gear-helmet:before,#pet.gear-helmet:after{content:none!important;display:none!important}
