@@ -75,7 +75,7 @@ function renderGear(){
   const owned=(state.ownedGear||[]).includes(g.id),equipped=state.equippedGear?.[g.slot]===g.id;
   return `<div class="gear-item"><span class="gear-icon">${g.icon}</span><div class="gear-copy"><b>${g.name}</b><small>${g.desc}</small><em>${equipped?"ÉQUIPÉ":owned?"DANS LA SACOCHE":g.cost+" pièces"}</em></div><button type="button" data-gear="${g.id}" ${equipped?"disabled":!owned&&state.gold<g.cost?"disabled":""}>${equipped?"Porté":owned?"Équiper":"Acheter"}</button></div>`;
  }).join("");
- const pet=$("pet");if(pet){for(const slot of ["helmet","weapon","cape"]){pet.classList.toggle("gear-"+slot,(state.equippedGear?.[slot]||"starter")!=="starter");}}
+ const pet=$("pet");if(pet){for(const slot of ["helmet","weapon","cape"]){pet.classList.toggle("gear-"+slot,(state.equippedGear?.[slot]||"starter")!=="starter");}let overlay=pet.querySelector(".helmet-overlay");if(!overlay){overlay=document.createElement("img");overlay.className="helmet-overlay";overlay.src="./assets/aldric/aldric-bronze-helmet.png";overlay.alt="";overlay.draggable=false;pet.appendChild(overlay);}overlay.hidden=(state.equippedGear?.helmet||"starter")!=="bronze_helm";}
 }
 $("gearList")?.addEventListener("click",e=>{
  const button=e.target.closest("[data-gear]");if(!button)return;
