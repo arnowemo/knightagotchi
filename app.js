@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id);
-const base={health:100,hunger:76,energy:82,bond:20,xp:0,gold:10,potions:2,rations:3,enemyHp:30,combat:false,lastTick:Date.now(),day:1,dayProgress:0,hungerProgress:0,energyProgress:0,healthProgress:0};
+const base={health:100,hunger:76,energy:82,bond:20,xp:0,gold:10,potions:2,rations:3,enemyHp:30,combat:false,lastTick:Date.now(),day:1,dayProgress:0,hungerProgress:0,energyProgress:0,sleepUntil:0,sleepProgress:0,healthProgress:0};
 let saved={};try{saved=JSON.parse(localStorage.getItem("knightagotchi-save")||"{}")||{}}catch(e){}
 const state={...base,...saved};let bubbleTimer;let visualSprite=null;let visualUntil=0;let animationFrame=0;let roomTimer;
 function clamp(n){return Math.max(0,Math.min(100,Math.round(n)))}
@@ -30,6 +30,7 @@ function updatePet(){
 }
 function render(){
  updatePet();
+ const sleeping=Date.now()<(state.sleepUntil||0);const hint=$("energyHint");if(hint)hint.textContent=sleeping?"Aldric dort — récupération progressive":`Prochaine baisse dans ${Math.max(1,Math.ceil(28-(state.energyProgress||0)))} min`;
  for(const k of ["health","hunger","energy","bond"]){$(k+"Val").textContent=state[k]+"%";$(k+"Bar").style.width=state[k]+"%"}
  $("level").textContent=level();$("gold").textContent=state.gold;$("potions").textContent=state.potions;$("rations").textContent=state.rations;
  $("dayLabel").textContent="JOUR "+state.day;$("className").textContent=level()<2?"ÉCUYER":level()<4?"CHEVALIER":"VÉTÉRAN";
@@ -45,9 +46,9 @@ function act(type){
  visualUntil=Date.now()+6500;
  clearTimeout(roomTimer);
  moveAldric(type==="sleep"?"bed":type==="feed"?"hearth":"center");
- if(type==="sleep"||type==="feed"){roomTimer=setTimeout(()=>moveAldric("center"),9500)}
+ if(type==="feed"){roomTimer=setTimeout(()=>moveAldric("center"),9500)}
  if(type==="feed"){if(!state.rations){say("La sacoche est vide. Il faudra trouver des rations.","?");return}if(state.hunger>=96){say("Il n'a pas très faim pour le moment.","☺");return}state.rations--;state.hunger=clamp(state.hunger+32);state.health=clamp(state.health+3);state.bond=clamp(state.bond+3);say("Aldric dévore sa ration avec appétit !","♥")}
- if(type==="sleep"){if(state.energy>=95){say("Aldric est déjà en pleine forme.","Zz");return}state.energy=clamp(state.energy+42);state.health=clamp(state.health+5);say("Aldric rejoint son lit et s'endort paisiblement.","Z z")}
+ if(type==="sleep"){if(state.energy>=95){say("Aldric est déjà en pleine forme.","Zz");return}state.sleepUntil=Date.now()+30*60000;state.sleepProgress=state.sleepProgress||0;visualSprite="sleep";visualUntil=state.sleepUntil;moveAldric("bed");say("Aldric s'installe dans son lit. Il récupère doucement pendant son sommeil.","Z z")}
  if(type==="play"){if(state.energy<12){say("Il est trop fatigué pour jouer. Laisse-le se reposer.","Zz");return}state.bond=clamp(state.bond+14);state.energy=clamp(state.energy-8);state.hunger=clamp(state.hunger-5);say("Vous passez un bon moment ensemble !","♥")}
  if(type==="train"){if(state.energy<18){say("Aldric manque d'énergie pour s'entraîner.","Zz");return}state.energy=clamp(state.energy-17);state.hunger=clamp(state.hunger-8);state.xp+=7;state.bond=clamp(state.bond+2);say("Un petit entraînement réussi : +7 expérience.","⚔")}
  persist();
@@ -62,14 +63,14 @@ $("forestBtn").addEventListener("click",()=>{say("La forêt est encore mystérie
 function applyElapsed(now=Date.now()){
  const elapsed=Math.max(0,Math.min(7*24*60*60*1000,now-(state.lastTick||now)));
  if(elapsed<1000)return;
- const minutes=elapsed/60000;
+ const minutes=elapsed/60000;const previousTick=state.lastTick||now;const sleepMinutes=Math.max(0,Math.min(minutes,((state.sleepUntil||0)-previousTick)/60000));const awakeMinutes=minutes-sleepMinutes;
  state.hungerProgress=(state.hungerProgress||0)+minutes;
- state.energyProgress=(state.energyProgress||0)+minutes;
+ state.energyProgress=(state.energyProgress||0)+awakeMinutes;state.sleepProgress=(state.sleepProgress||0)+sleepMinutes;const recovery=Math.floor(state.sleepProgress/4);state.sleepProgress%=4;state.energy=clamp(state.energy+recovery);
  state.dayProgress=(state.dayProgress||0)+minutes;
  const hungerLoss=Math.floor(state.hungerProgress/18);state.hungerProgress%=18;
  const energyLoss=Math.floor(state.energyProgress/28);state.energyProgress%=28;
  state.hunger=clamp(state.hunger-hungerLoss);
- state.energy=clamp(state.energy-energyLoss);
+ state.energy=clamp(state.energy-energyLoss);if(now>=(state.sleepUntil||0)){state.sleepUntil=0;visualSprite=null;}
  const days=Math.floor(state.dayProgress/1440);state.dayProgress%=1440;state.day+=days;
  if(state.hunger<12||state.energy<10){state.healthProgress=(state.healthProgress||0)+minutes;const loss=Math.floor(state.healthProgress/180);state.healthProgress%=180;state.health=clamp(state.health-loss)}else{state.healthProgress=0}
  state.lastTick=now;
