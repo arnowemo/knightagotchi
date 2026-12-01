@@ -1,11 +1,17 @@
 const $=id=>document.getElementById(id);
 const base={health:100,hunger:76,energy:82,bond:20,xp:0,gold:10,potions:2,rations:3,enemyHp:30,combat:false,lastTick:Date.now(),day:1};
 let saved={};try{saved=JSON.parse(localStorage.getItem("knightagotchi-save")||"{}")||{}}catch(e){}
-const state={...base,...saved};let bubbleTimer;
+const state={...base,...saved};let bubbleTimer;let visualSprite=null;let visualUntil=0;
 function clamp(n){return Math.max(0,Math.min(100,Math.round(n)))}
 function level(){return 1+Math.floor(state.xp/35)}
 function say(text,bubble="…"){ $("message").textContent=text;$("bubble").textContent=bubble;clearTimeout(bubbleTimer);bubbleTimer=setTimeout(()=>$("bubble").textContent="…",4500)}
 function render(){
+ const pet=$("pet");
+ if(pet){
+  const chosen=visualSprite&&Date.now()<visualUntil?visualSprite:(state.energy<20?"tired":state.hunger<25?"hungry":state.bond<20?"sad":"idle_1");
+  pet.style.backgroundImage="url('./assets/"+chosen+".png')";
+  pet.classList.toggle("pet-sleeping",chosen.startsWith("sleep"));
+ }
  for(const k of ["health","hunger","energy","bond"]){$(k+"Val").textContent=state[k]+"%";$(k+"Bar").style.width=state[k]+"%"}
  $("level").textContent=level();$("gold").textContent=state.gold;$("potions").textContent=state.potions;$("rations").textContent=state.rations;
  $("dayLabel").textContent="JOUR "+state.day;$("className").textContent=level()<2?"ÉCUYER":level()<4?"CHEVALIER":"VÉTÉRAN";
@@ -17,7 +23,8 @@ function render(){
 }
 function persist(){state.lastTick=Date.now();localStorage.setItem("knightagotchi-save",JSON.stringify(state));render()}
 function act(type){
- const pet=$("pet");if(pet){pet.classList.remove("pet-happy","pet-sleepy");if(type==="play"||type==="feed")pet.classList.add("pet-happy");if(type==="sleep")pet.classList.add("pet-sleepy");}
+ visualSprite=type==="sleep"?"sleep_1":type==="play"?"happy_1":type==="feed"?"affection":type==="train"?"idle_3":null;
+ visualUntil=Date.now()+6500;
  if(type==="feed"){if(!state.rations){say("La sacoche est vide. Il faudra trouver des rations.","?");return}if(state.hunger>=96){say("Il n'a pas très faim pour le moment.","☺");return}state.rations--;state.hunger=clamp(state.hunger+32);state.health=clamp(state.health+3);state.bond=clamp(state.bond+3);say("Aldric dévore sa ration avec appétit !","♥")}
  if(type==="sleep"){if(state.energy>=95){say("Aldric est déjà en pleine forme.","Zz");return}state.energy=clamp(state.energy+42);state.health=clamp(state.health+5);say("Aldric s'endort près du feu. Il reprend des forces.","Z z")}
  if(type==="play"){if(state.energy<12){say("Il est trop fatigué pour jouer. Laisse-le se reposer.","Zz");return}state.bond=clamp(state.bond+14);state.energy=clamp(state.energy-8);state.hunger=clamp(state.hunger-5);say("Vous passez un bon moment ensemble !","♥")}
