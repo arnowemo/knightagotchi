@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id);
-const base={health:100,hunger:76,energy:82,bond:20,xp:0,gold:24,potions:2,rations:3,enemyHp:30,combat:false,lastTick:Date.now(),day:1,dayProgress:0,hungerProgress:0,energyProgress:0,sleepUntil:0,sleepProgress:0,healthProgress:0,ownedGear:["starter"],equippedGear:{helmet:"starter",weapon:"starter",cape:"starter"}};
+const base={health:100,hunger:76,energy:82,bond:20,xp:0,gold:24,potions:2,rations:3,enemyHp:30,combat:false,lastTick:Date.now(),day:1,dayProgress:0,hungerProgress:0,energyProgress:0,sleepUntil:0,sleepProgress:0,healthProgress:0,ownedGear:["starter"],equippedGear:{helmet:"starter",weapon:"starter",cape:"starter",charm:"starter",offhand:"starter"}};
 let saved={};try{saved=JSON.parse(localStorage.getItem("knightagotchi-save")||"{}")||{}}catch(e){}
 const RESET_VERSION=4;
 if(saved._resetVersion!==RESET_VERSION){
@@ -53,7 +53,7 @@ function render(){
  $("level").textContent=level();$("gold").textContent=state.gold;$("potions").textContent=state.potions;$("rations").textContent=state.rations;
  $("dayLabel").textContent="JOUR "+state.day;$("className").textContent=level()<2?"ÉCUYER":level()<4?"CHEVALIER":"VÉTÉRAN";
  $("forestStatus").textContent=level()>=2?"Les sentiers s’ouvrent à toi.":"À découvrir au niveau 2";
- $("forestBtn").disabled=level()<2;$("questBtn").disabled=state.combat||state.energy<18||state.health<20;
+ $("forestBtn").disabled=level()<2;document.querySelectorAll("[data-region]").forEach(b=>{const r=realm[b.dataset.region];b.disabled=!r||level()<r.level;});$("questBtn").disabled=state.combat||state.energy<18||state.health<20;
  $("combat").classList.toggle("hidden",!state.combat);$("enemyHpText").textContent=state.enemyHp+" / 30";$("enemyBar").style.width=(state.enemyHp/30*100)+"%";
  const mood=state.health<30?"Il ne se sent pas très bien…":state.hunger<25?"Son ventre gargouille.":state.energy<20?"Il pique du nez.":state.bond>65?"Il est heureux de te retrouver !":state.bond>35?"Il semble apprécier ta présence.":"Il attend un peu d'attention.";
  $("mood").textContent=mood;
@@ -99,7 +99,7 @@ function renderGear(){
   const owned=(state.ownedGear||[]).includes(g.id),equipped=state.equippedGear?.[g.slot]===g.id;
   return `<div class="gear-item"><span class="gear-icon">${g.icon}</span><div class="gear-copy"><b>${g.name}</b><small>${g.desc}</small><em>${equipped?"ÉQUIPÉ":owned?"DANS LA SACOCHE":g.cost+" pièces"}</em></div><button type="button" data-gear="${g.id}" ${equipped?"disabled":!owned&&state.gold<g.cost?"disabled":""}>${equipped?"Porté":owned?"Équiper":"Acheter"}</button></div>`;
  }).join("");
- const pet=$("pet");if(pet){for(const slot of ["helmet","weapon","cape"]){pet.classList.toggle("gear-"+slot,(state.equippedGear?.[slot]||"starter")!=="starter");}let overlay=pet.querySelector(".helmet-overlay");if(!overlay){overlay=document.createElement("img");overlay.className="helmet-overlay";overlay.src="./assets/aldric/aldric-bronze-helmet.png";overlay.alt="";overlay.draggable=false;pet.appendChild(overlay);}overlay.hidden=(state.equippedGear?.helmet||"starter")!=="bronze_helm";}
+ const pet=$("pet");if(pet){for(const slot of ["helmet","weapon","cape","charm","offhand"]){pet.classList.toggle("gear-"+slot,(state.equippedGear?.[slot]||"starter")!=="starter");pet.dataset[slot]=state.equippedGear?.[slot]||"starter";}let overlay=pet.querySelector(".helmet-overlay");if(!overlay){overlay=document.createElement("img");overlay.className="helmet-overlay";overlay.alt="";overlay.draggable=false;pet.appendChild(overlay);}overlay.src=pet.dataset.helmet==="bronze_helm"?"./assets/aldric/aldric-bronze-helmet.png":"";overlay.hidden=pet.dataset.helmet!=="bronze_helm";let charm=pet.querySelector(".charm-overlay");if(!charm){charm=document.createElement("span");charm.className="charm-overlay";pet.appendChild(charm);}charm.textContent=pet.dataset.charm==="ember_charm"?"✦":"";}
 }
 $("gearList")?.addEventListener("click",e=>{
  const button=e.target.closest("[data-gear]");if(!button)return;
