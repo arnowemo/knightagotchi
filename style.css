@@ -188,3 +188,17 @@ footer small{font-size:7px}
 /* v29: dedicated equipment layer for the bronze helmet */
 #pet .helmet-overlay{position:absolute!important;z-index:30!important;left:17%!important;top:-8%!important;width:68%!important;height:38%!important;object-fit:contain!important;pointer-events:none!important;image-rendering:pixelated!important;filter:drop-shadow(1px 2px 0 #211522)!important}
 #pet .helmet-overlay[hidden]{display:none!important}
+
+/* Expansion Astréval — locations and visual equipment */
+#pet .helmet-overlay{position:absolute;z-index:30;left:15%;top:-8%;width:70%;height:42%;object-fit:contain;pointer-events:none;image-rendering:pixelated;filter:drop-shadow(1px 2px 0 #211522)}
+#pet .helmet-overlay[hidden]{display:none}
+#pet[data-helmet="ranger_hood"]:after{content:"";position:absolute;z-index:12;left:12%;top:-4%;width:76%;height:39%;background:linear-gradient(135deg,#263a36,#52604a 45%,#1d292a);clip-path:polygon(15% 100%,4% 38%,25% 0,74% 0,96% 38%,85% 100%,68% 65%,32% 65%);border-bottom:4px solid #c1a06b}
+#pet[data-helmet="royal_circlet"]:after{content:"♛";position:absolute;z-index:13;left:30%;top:-13%;font-size:28px;color:#f0d17d;text-shadow:2px 2px #5c3c2a}
+#pet[data-cape="crimson_cape"]:before{content:"";position:absolute;z-index:-1;left:-5%;top:30%;width:75%;height:65%;background:linear-gradient(90deg,#5b1834,#b34c5b,#6d243c);clip-path:polygon(30% 0,100% 0,92% 100%,0 85%,18% 45%)}
+#pet[data-cape="night_cloak"]:before{content:"";position:absolute;z-index:-1;left:-12%;top:26%;width:88%;height:73%;background:linear-gradient(90deg,#111522,#34304a,#171523);clip-path:polygon(25% 0,100% 0,95% 100%,0 92%,16% 42%)}
+#pet[data-weapon="moonblade"]:after{content:"";position:absolute;z-index:15;right:-15%;top:42%;width:8%;height:58%;background:linear-gradient(90deg,#8296bb,#e3f0ff,#8ca4ca);transform:rotate(-25deg);box-shadow:0 0 8px #9dcaff}
+#pet[data-offhand="moss_shield"] .pet-arm.left{display:block!important;position:absolute;z-index:14;left:-8%;top:52%;width:27%;height:34%;background:linear-gradient(135deg,#344b37,#9b8b5a);border:3px solid #d1b37a;border-radius:4px;clip-path:polygon(0 0,100% 0,90% 78%,50% 100%,10% 78%)}
+#pet .charm-overlay{position:absolute;z-index:18;left:45%;top:46%;color:#ffcb78;font-size:16px;text-shadow:0 0 8px #ff8c43;pointer-events:none}
+#pet.gear-charm .charm-overlay{animation:charm-glow 1.8s ease-in-out infinite alternate}
+@keyframes charm-glow{from{filter:brightness(.8);transform:scale(.9)}to{filter:brightness(1.7);transform:scale(1.15)}}
+.realm-row button{font-size:10px;padding:7px}
