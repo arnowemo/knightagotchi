@@ -36,14 +36,23 @@ function updatePet(){
  pet.classList.toggle("pet-happy",frame.startsWith("happy")||frame==="affection");
  pet.classList.toggle("pet-needs",["tired","hungry","sad"].includes(frame));
 }
+
+const realm={
+ refuge:{name:"Château des Cendres",short:"Coin repos",image:"./assets/file_0000000046e881f495e9796edcb62f36.png",level:1,enemyHp:30,xp:15,gold:6,icon:"🏰",encounter:"Une ombre rôde dans la cour.",arrival:"Aldric retrouve la chaleur du Château des Cendres."},
+ forest:{name:"Forêt des Murmures",short:"Sous les vieux arbres",image:"./assets/foret-des-murmures.svg",level:2,enemyHp:38,xp:22,gold:9,icon:"🌲",encounter:"Un loup de brume surgit entre les arbres.",arrival:"Les branches murmurent autour d’Aldric. La forêt l’accueille."},
+ cemetery:{name:"Cimetière des Rois",short:"Nécropole oubliée",image:"./assets/cimetiere-des-rois.svg",level:4,enemyHp:48,xp:32,gold:14,icon:"⚰️",encounter:"Un chevalier sans visage se relève de sa tombe.",arrival:"Les pierres tombales s’ouvrent sous la lune. Aldric avance."},
+ catacombs:{name:"Catacombes du Serment",short:"Sous Astréval",image:"./assets/catacombes-du-serment.svg",level:6,enemyHp:60,xp:45,gold:20,icon:"🕯️",encounter:"Un gardien des serments bloque le passage.",arrival:"Les torches bleues s’allument une à une dans les catacombes."}
+};
+
 function render(){
  updatePet();
+ const region=realm[state.region]||realm.refuge;const scene=$("scene");if(scene)scene.style.backgroundImage=`url("${region.image}")`;const caption=scene?.querySelector(".scene-caption");if(caption)caption.textContent=region.name.toUpperCase();
  renderGear();
  const sleeping=Date.now()<(state.sleepUntil||0);const hint=$("energyHint");if(hint)hint.textContent=sleeping?"Aldric dort — récupération progressive":`Prochaine baisse dans ${Math.max(1,Math.ceil(28-(state.energyProgress||0)))} min`;
  for(const k of ["health","hunger","energy","bond"]){$(k+"Val").textContent=state[k]+"%";$(k+"Bar").style.width=state[k]+"%"}
  $("level").textContent=level();$("gold").textContent=state.gold;$("potions").textContent=state.potions;$("rations").textContent=state.rations;
  $("dayLabel").textContent="JOUR "+state.day;$("className").textContent=level()<2?"ÉCUYER":level()<4?"CHEVALIER":"VÉTÉRAN";
- $("forestStatus").textContent=level()>=2?"Aldric peut découvrir les sentiers.":"À découvrir au niveau 2";
+ $("forestStatus").textContent=level()>=2?"Les sentiers s’ouvrent à toi.":"À découvrir au niveau 2";
  $("forestBtn").disabled=level()<2;$("questBtn").disabled=state.combat||state.energy<18||state.health<20;
  $("combat").classList.toggle("hidden",!state.combat);$("enemyHpText").textContent=state.enemyHp+" / 30";$("enemyBar").style.width=(state.enemyHp/30*100)+"%";
  const mood=state.health<30?"Il ne se sent pas très bien…":state.hunger<25?"Son ventre gargouille.":state.energy<20?"Il pique du nez.":state.bond>65?"Il est heureux de te retrouver !":state.bond>35?"Il semble apprécier ta présence.":"Il attend un peu d'attention.";
@@ -66,14 +75,23 @@ document.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click"
 $("pet").addEventListener("click",()=>{state.bond=clamp(state.bond+2);visualSprite="happy";visualUntil=Date.now()+2600;say("Aldric est content que tu viennes le voir.","♥");persist();});
 document.querySelectorAll("[data-room]").forEach(b=>b.addEventListener("click",()=>visitRoom(b.dataset.room)));
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["home","quest","bag","world"].forEach(t=>{const panel=$("panel-"+t);if(panel)panel.classList.toggle("hidden",t!==b.dataset.tab)});document.querySelector(".needs").classList.toggle("hidden",b.dataset.tab!=="home");document.querySelector(".care").classList.toggle("hidden",b.dataset.tab!=="home");document.querySelector(".pet-card").classList.toggle("hidden",b.dataset.tab!=="home")}));
-$("questBtn").addEventListener("click",()=>{if(state.energy<18||state.health<20){say("Aldric doit d'abord reprendre des forces.","Zz");return}state.energy=clamp(state.energy-18);state.hunger=clamp(state.hunger-10);state.combat=true;state.enemyHp=30;say("Un squelette surgit de la brume ! Aide Aldric !","!");persist()});
-$("attackBtn").addEventListener("click",()=>{if(!state.combat)return;state.enemyHp=Math.max(0,state.enemyHp-12);if(state.enemyHp===0){state.combat=false;state.xp+=15;state.gold+=6;state.rations++;state.bond=clamp(state.bond+5);say("Victoire ! Aldric rapporte des pièces et une ration.","★")}else{state.health=clamp(state.health-8);say("Le squelette riposte. Encourage Aldric !","!");if(state.health===0){state.combat=false;state.health=35;say("Aldric est rentré au refuge, épuisé. Repose-le.","Zz")}}persist()});
-$("forestBtn").addEventListener("click",()=>{say("La forêt est encore mystérieuse. Les expéditions arrivent bientôt.","✦")});
+$("questBtn").addEventListener("click",()=>{if(state.energy<18||state.health<20){say("Aldric doit d'abord reprendre des forces.","Zz");return}state.energy=clamp(state.energy-18);state.hunger=clamp(state.hunger-10);state.combat=true;const r=realm[state.region]||realm.refuge;state.enemyHp=r.enemyHp;say(r.encounter+" Aide Aldric !","!");persist()});
+$("attackBtn").addEventListener("click",()=>{if(!state.combat)return;state.enemyHp=Math.max(0,state.enemyHp-12);if(state.enemyHp===0){state.combat=false;const r=realm[state.region]||realm.refuge;state.xp+=r.xp;state.gold+=r.gold;state.rations++;state.bond=clamp(state.bond+5);say("Victoire ! +"+r.xp+" XP, +"+r.gold+" pièces et une ration.","★")}else{state.health=clamp(state.health-8);say("Le squelette riposte. Encourage Aldric !","!");if(state.health===0){state.combat=false;state.health=35;say("Aldric est rentré au refuge, épuisé. Repose-le.","Zz")}}persist()});
+$("forestBtn").addEventListener("click",()=>visitRegion("forest"));
+document.querySelectorAll("[data-region]").forEach(b=>b.addEventListener("click",()=>visitRegion(b.dataset.region)));
+function visitRegion(id){const r=realm[id];if(!r||level()<r.level){say("Ce lieu est encore trop dangereux pour Aldric.","🔒");return;}state.region=id;visualSprite="happy";visualUntil=Date.now()+2200;moveAldric("center");say(r.arrival,r.icon);persist();document.querySelector("[data-tab=home]").click();}
+
 
 const gearCatalog=[
  {id:"bronze_helm",slot:"helmet",name:"Heaume de bronze",icon:"🪖",cost:8,desc:"Un casque ancien, solide et patiné."},
  {id:"steel_blade",slot:"weapon",name:"Lame d’acier",icon:"⚔️",cost:12,desc:"Une épée mieux équilibrée."},
- {id:"crimson_cape",slot:"cape",name:"Cape cramoisie",icon:"🧣",cost:10,desc:"Une cape rouge aux reflets grenat."}
+ {id:"crimson_cape",slot:"cape",name:"Cape cramoisie",icon:"🧣",cost:10,desc:"Une cape rouge aux reflets grenat."},
+ {id:"ranger_hood",slot:"helmet",name:"Capuche du veilleur",icon:"🏹",cost:22,desc:"Une capuche sombre brodée de runes forestières."},
+ {id:"moonblade",slot:"weapon",name:"Lame lunaire",icon:"🌙",cost:38,desc:"Une lame pâle qui luit dans la Brume."},
+ {id:"night_cloak",slot:"cape",name:"Manteau des ombres",icon:"🦇",cost:28,desc:"Un manteau tissé dans les fils de la nuit."},
+ {id:"royal_circlet",slot:"helmet",name:"Diadème des anciens rois",icon:"👑",cost:55,desc:"Un insigne oublié de la maison d’Astréval."},
+ {id:"ember_charm",slot:"charm",name:"Pendentif de braise",icon:"🔥",cost:18,desc:"Une petite flamme veille sur son porteur."},
+ {id:"moss_shield",slot:"offhand",name:"Bouclier de ronce",icon:"🛡️",cost:32,desc:"Du bois ancien renforcé de fer noir."}
 ];
 function renderGear(){
  const list=$("gearList");if(!list)return;
