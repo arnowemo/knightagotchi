@@ -229,3 +229,8 @@ body{background:radial-gradient(ellipse at 50% 0%,#3b1725 0,#130d16 42%,#08070b 
 /* Finition du refuge : conserver l'illustration nette et supprimer la légende redondante sous Corvin. */
 .scene:before{image-rendering:auto!important;filter:none!important;opacity:1!important;background-repeat:no-repeat!important}
 .scene-name{display:none!important}
+
+
+/* Refuge HD: use the native high-resolution artwork at its exact scene ratio. */
+.scene[data-place="refuge"]:before{background-image:linear-gradient(180deg,#100b1818 0%,transparent 34%,#0b090b28 100%),url("assets/refuge.webp.png")!important;background-position:center center!important;background-size:100% 100%!important;background-repeat:no-repeat!important;image-rendering:auto!important;filter:none!important;transform:none!important}
+.scene-name{display:none!important}
