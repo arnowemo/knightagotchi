@@ -1,6 +1,6 @@
 import test from "node:test";import assert from "node:assert/strict";import {readFileSync,existsSync} from "node:fs";
 const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");
-test("l’application référence ses fichiers essentiels",()=>{for(const path of ["style.css","app.js","manifest.webmanifest","sw.js","assets/knight.svg","assets/ruins.svg","assets/crest.svg"])assert.ok(existsSync(new URL("../"+path,import.meta.url)),path+" manquant")});
+test("l’application référence ses fichiers essentiels",()=>{for(const path of ["style.css","app.js","manifest.webmanifest","sw.js","assets/knight.svg","assets/corvin.svg","assets/refuge-bg.webp","assets/ruins.svg","assets/crest.svg"])assert.ok(existsSync(new URL("../"+path,import.meta.url)),path+" manquant")});
 test("la page expose les vues et commandes principales",()=>{for(const token of ["view-refuge","view-journal","view-sac","view-monde","data-action=\"feed\"","data-action=\"rest\"","data-action=\"pet\"","data-action=\"train\""])assert.ok(html.includes(token),token+" absent")});
 test("les animations utilisent les sprites illustrés",()=>{const js=readFileSync(new URL("../app.js",import.meta.url),"utf8");for(const token of ["assets/idle_1.png","assets/happy_1.png","assets/sleep_1.png","assets/confused.png","idleFrame"])assert.ok(js.includes(token),token+" absent")});
 test("les fonctions de progression et de forge sont présentes",()=>{const js=readFileSync(new URL("../app.js",import.meta.url),"utf8");for(const token of ["dailyClaimed","weaponLevel","function buy","guarded","claimDaily"])assert.ok(js.includes(token),token+" absent")});
@@ -19,3 +19,5 @@ test("les conditions météo ont leurs effets visuels",()=>{const html=readFileS
 test("les améliorations de lame augmentent les dégâts normaux",()=>{const js=readFileSync(new URL("../app.js",import.meta.url),"utf8");assert.ok(js.includes("state.enemy-((guarded?17:12)+(state.weaponLevel*4))"))});
 
 test("la progression affiche l’expérience vers le prochain niveau",()=>{assert.ok(html.includes('id="xpBar"'));assert.ok(html.includes('id="xpText"'));const js=readFileSync(new URL("../app.js",import.meta.url),"utf8");assert.ok(js.includes("state.xp%40/40*100"))});
+
+test("Corvin utilise le nouveau sprite original dans tous ses états",()=>{const js=readFileSync(new URL("../app.js",import.meta.url),"utf8");assert.ok(js.includes('idle:"assets/corvin.svg"'));assert.ok(js.includes('fight:"assets/corvin.svg"'));const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");assert.ok(html.includes('src="assets/corvin.svg"'))});
