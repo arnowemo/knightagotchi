@@ -31,3 +31,5 @@ test("le chevalier conserve le ratio pixel art et des animations distinctes",()=
 
 test("les quatre régions utilisent leurs décors dédiés",()=>{const css=readFileSync(new URL("../style.css",import.meta.url),"utf8");const app=readFileSync(new URL("../app.js",import.meta.url),"utf8");for(const place of ["refuge","forest","grave","crypt"])assert.ok(css.includes('.scene[data-place="'+place+'"]'));assert.ok(app.includes('dataset.place=state.place'))});
 test("les poses de Corvin correspondent aux lignes du sprite-sheet",()=>{const app=readFileSync(new URL("../app.js",import.meta.url),"utf8");assert.ok(app.includes('happy:[[2,0],[2,1]]'));assert.ok(app.includes('sleep:[[2,2],[2,3]]'));assert.ok(app.includes('fight:[[3,2],[3,3]]'))});
+
+test("les quatre lieux chargent les décors illustrés originaux",()=>{const css=readFileSync(new URL("../style.css",import.meta.url),"utf8");const sw=readFileSync(new URL("../sw.js",import.meta.url),"utf8");assert.ok(css.includes("terres-scenes-atlas.webp"));assert.ok(sw.includes("terres-scenes-atlas.webp"));for(const place of ["refuge","forest","grave","crypt"])assert.ok(css.includes('.scene[data-place="'+place+'"]:before'))});

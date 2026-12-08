@@ -142,3 +142,14 @@ body{background:radial-gradient(ellipse at 50% 0%,#3b1725 0,#130d16 42%,#08070b 
 .scene[data-place="forest"] .campfire{opacity:.3}
 .scene[data-place="grave"] .campfire{filter:grayscale(.45) drop-shadow(0 0 14px #9a6d9d)}
 .scene[data-place="crypt"] .campfire{filter:hue-rotate(35deg) drop-shadow(0 0 15px #8c62b5)}
+
+/* Décors illustrés originaux : une atlas 2x2, séparée du sprite animé de Corvin. */
+.scene:before{content:"";position:absolute;inset:0;z-index:0;opacity:1;background-image:linear-gradient(180deg,#100b1640 0%,transparent 42%,#09070b88 100%),url("assets/terres-scenes-atlas.webp");background-repeat:no-repeat;background-size:100% 100%,200% 200%;background-position:center,0 0}
+.scene[data-place="refuge"]:before{background-position:center,0 0}
+.scene[data-place="forest"]:before{background-position:center,100% 0}
+.scene[data-place="grave"]:before{background-position:center,0 100%}
+.scene[data-place="crypt"]:before{background-position:center,100% 100%}
+.scene .moon,.scene .ruin,.scene .embers,.scene .campfire,.scene .ground{display:none!important}
+.scene .scene-meta,.scene .weather-fx,.scene .pet-wrap,.scene .scene-name{z-index:2}
+.scene .pet-wrap{bottom:8px}
+.scene .pet{filter:drop-shadow(0 5px 4px #000)}
