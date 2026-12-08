@@ -234,3 +234,12 @@ body{background:radial-gradient(ellipse at 50% 0%,#3b1725 0,#130d16 42%,#08070b 
 /* Refuge HD: use the native high-resolution artwork at its exact scene ratio. */
 .scene[data-place="refuge"]:before{background-image:linear-gradient(180deg,#100b1818 0%,transparent 34%,#0b090b28 100%),url("assets/refuge.webp.png")!important;background-position:center center!important;background-size:100% 100%!important;background-repeat:no-repeat!important;image-rendering:auto!important;filter:none!important;transform:none!important}
 .scene-name{display:none!important}
+
+
+/* Décors haute définition vectoriels : nets sur tous les écrans, sans légendes incrustées. */
+.scene:before{image-rendering:auto!important;background-size:cover!important;transform:none!important;filter:none!important}
+.scene[data-place="refuge"]:before{background-image:linear-gradient(180deg,#100b1818 0%,transparent 34%,#0b090b28 100%),url("assets/refuge-des-cendres.svg")!important;background-position:center!important}
+.scene[data-place="forest"]:before{background-image:linear-gradient(180deg,#0b131722 0%,transparent 42%,#080b0a55 100%),url("assets/foret-des-murmures.svg")!important;background-position:center!important}
+.scene[data-place="grave"]:before{background-image:linear-gradient(180deg,#14101c22 0%,transparent 42%,#09070b66 100%),url("assets/cimetiere-des-rois.svg")!important;background-position:center!important}
+.scene[data-place="crypt"]:before{background-image:linear-gradient(180deg,#100b1822 0%,transparent 45%,#08060b66 100%),url("assets/catacombes-du-serment.svg")!important;background-position:center!important}
+.scene-name{display:none!important}
