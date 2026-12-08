@@ -10,6 +10,13 @@ Le projet propose une version web installable (PWA) et une application Android n
 
 Les compilations debug sont générées automatiquement par GitHub Actions sur la branche `rebuild/les-terres-maudites`. Ouvrir l’onglet Actions, choisir le dernier workflow « Build Android APK », puis télécharger l’artefact `les-terres-maudites-debug-apk`.
 
+### Version 0.4.0 — décors vectoriels et combat
+
+- Illustrations vectorielles redimensionnables pour les régions, sans pixellisation liée à l’agrandissement.
+- Nouveau décor du Refuge des Cendres et suppression des titres incrustés dans les scènes.
+- Garde en combat corrigée : elle réduit désormais les dégâts reçus au prochain échange, sans augmenter artificiellement les dégâts d’attaque.
+- Cache hors ligne actualisé pour les nouveaux décors.
+
 ### Direction artistique 0.3.0
 
 - Interface Tamagotchi remaniée pour mobile, avec humeur et accès rapide aux régions.
