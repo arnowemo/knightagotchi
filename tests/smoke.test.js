@@ -1,0 +1,5 @@
+import test from "node:test";import assert from "node:assert/strict";import {readFileSync,existsSync} from "node:fs";
+const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");
+test("l’application référence ses fichiers essentiels",()=>{for(const path of ["style.css","app.js","manifest.webmanifest","sw.js","assets/knight.svg","assets/ruins.svg","assets/crest.svg"])assert.ok(existsSync(new URL("../"+path,import.meta.url)),path+" manquant")});
+test("la page expose les vues et commandes principales",()=>{for(const token of ["view-refuge","view-journal","view-sac","view-monde","data-action=\"feed\"","data-action=\"rest\"","data-action=\"pet\"","data-action=\"train\""])assert.ok(html.includes(token),token+" absent")});
+test("le manifeste décrit une application française installable",()=>{const manifest=JSON.parse(readFileSync(new URL("../manifest.webmanifest",import.meta.url),"utf8"));assert.equal(manifest.lang,"fr");assert.equal(manifest.display,"standalone")});
