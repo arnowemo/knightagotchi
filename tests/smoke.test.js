@@ -8,3 +8,5 @@ test("les vues de jeu disposent de décors par région",()=>{const css=readFileS
 test("le manifeste décrit une application française installable",()=>{const manifest=JSON.parse(readFileSync(new URL("../manifest.webmanifest",import.meta.url),"utf8"));assert.equal(manifest.lang,"fr");assert.equal(manifest.display,"standalone")});
 test("les fonctions avancées sont présentes",()=>{const js=readFileSync(new URL("../app.js",import.meta.url),"utf8");for(const token of ["forgeArmor","exportSave","importSave","skill","dailyStartKills","achievementText"])assert.ok(js.includes(token),token+" absent")});
 test("le service worker met en cache les sprites et les décors",()=>{const sw=readFileSync(new URL("../sw.js",import.meta.url),"utf8");for(const token of ["idle_1.png","happy_1.png","foret-des-murmures.svg","cimetiere-des-rois.svg"])assert.ok(sw.includes(token),token+" absent")});
+
+test("la carte propose les catacombes comme région de haut niveau",()=>{assert.ok(html.includes('data-place="crypt"'));const js=readFileSync(new URL("../app.js",import.meta.url),"utf8");assert.ok(js.includes("crypt:6"));assert.ok(js.includes("LES CATACOMBES DU SERMENT"))});
