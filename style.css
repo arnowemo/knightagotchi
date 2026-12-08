@@ -95,7 +95,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#3b1725 0,#130d16 42%,#08070b 
 .header-tools{display:flex;align-items:center;gap:6px}.sound-toggle{background:linear-gradient(145deg,#2c1b27,#130f17);border:1px solid #81505a;color:#e5c28c;padding:9px 8px;font-size:9px}
 .nav{background:#140e16;border:1px solid #70424b;box-shadow:0 5px 16px #0008;margin:12px 0}.navbtn{padding:11px 3px;font-size:19px}.navbtn span{font-size:10px}.navbtn.active{background:linear-gradient(180deg,#4a222d,#27151f);color:#ffd48b;box-shadow:inset 0 -3px #c44957}
 .scene{height:clamp(340px,88vw,440px);border:2px solid #8a5150;box-shadow:0 8px 25px #0009;background:#17121a}
-.scene:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#08070a22 0%,transparent 42%,#09070bd9 100%),url("assets/chateau-des-cendres.svg") center 55%/cover;opacity:1;z-index:-1}
+.scene:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#08070a22 0%,transparent 42%,#09070bd9 100%),url("assets/refuge-scene.webp") center 55%/cover;opacity:1;z-index:-1}
 .scene .moon,.scene .ruin,.scene .campfire,.scene .embers{display:none}
 .scene-meta{top:12px;left:13px;right:13px;padding:7px 9px;background:#120d16b8;border:1px solid #78505a;font-size:8px;letter-spacing:1.1px}
 .pet-wrap{bottom:42px;width:180px;height:220px}.pet{left:16px;width:148px;height:180px;filter:drop-shadow(0 8px 7px #000d)}
