@@ -154,3 +154,31 @@ body{background:radial-gradient(ellipse at 50% 0%,#3b1725 0,#130d16 42%,#08070b 
 .scene .scene-meta,.scene .weather-fx,.scene .pet-wrap,.scene .scene-name{z-index:2}
 .scene .pet-wrap{bottom:8px}
 .scene .pet{filter:drop-shadow(0 5px 4px #000)}
+
+/* Refonte tactile du refuge : panneaux gravés, scène plus ample et rituels façon compagnon virtuel. */
+.shell{padding-left:12px;padding-right:12px}
+.topbar{padding:10px 8px 14px}
+.nav{border-radius:12px;overflow:hidden;padding:4px;gap:3px}
+.navbtn{border-radius:9px;min-height:62px}
+.scene{height:clamp(300px,82vw,390px);border:2px solid #80545a;border-radius:13px;box-shadow:0 10px 28px #0008,inset 0 0 0 1px #e0b07b33}
+.scene:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(180deg,#100b1644 0%,transparent 23%,transparent 70%,#09070b88 100%),radial-gradient(ellipse at 50% 50%,transparent 48%,#08060955 100%)}
+.scene .scene-meta{top:12px;left:12px;right:12px;padding:8px 10px;background:#120d16c9;border:1px solid #80545a;border-radius:4px;z-index:3}
+.scene .scene-name{z-index:3;padding:8px 4px;background:linear-gradient(90deg,transparent,#100b16d9 18%,#100b16d9 82%,transparent)}
+.scene .pet-wrap{z-index:2;bottom:15px;width:144px;height:176px}
+.scene .pet{width:104px;height:154px;left:20px;filter:drop-shadow(0 7px 5px #000d) drop-shadow(0 0 9px #b15a5b44)}
+.identity,.stats,.actions,.panel,.mood-strip,.region-strip{border-radius:11px}
+.identity{padding:15px 12px;background:linear-gradient(115deg,#24181e,#171216);border:1px solid #50383c;margin-top:12px}
+.stats,.actions{padding:15px 14px;background:linear-gradient(145deg,#241a1e,#171216);border:1px solid #594047;box-shadow:0 5px 18px #0003}
+.section-head h3{letter-spacing:1.6px}
+.stat{grid-template-columns:24px 67px 1fr 30px;gap:8px;margin:13px 0}
+.bar{height:9px;border-radius:8px;overflow:hidden}
+.bar i{border-radius:8px}
+.action-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.action-grid button{min-height:86px;display:flex;flex-direction:column;justify-content:center;gap:5px;text-align:center;padding:9px 4px;border-radius:8px;background:linear-gradient(155deg,#38252b,#21181d);border-color:#765052;box-shadow:inset 0 1px #d5a77b1c,0 3px 8px #0004}
+.action-grid button>b{font-size:25px;line-height:1.1}
+.action-grid strong{font-size:10px}
+.action-grid small{font-size:8px;line-height:1.25}
+.action-grid button:active{background:linear-gradient(155deg,#64343d,#2c1c22);transform:translateY(1px)}
+.region-strip{overflow:hidden;border:1px solid #594047;background:#1a1418}
+.region-strip button{min-width:0}
+@media(max-width:370px){.action-grid{gap:5px}.action-grid button{min-height:78px}.action-grid small{font-size:7px}.scene .pet-wrap{transform:translateX(-50%) scale(.92)}}
