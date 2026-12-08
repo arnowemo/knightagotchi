@@ -10,3 +10,6 @@ test("les fonctions avancées sont présentes",()=>{const js=readFileSync(new UR
 test("le service worker met en cache les sprites et les décors",()=>{const sw=readFileSync(new URL("../sw.js",import.meta.url),"utf8");for(const token of ["idle_1.png","happy_1.png","foret-des-murmures.svg","cimetiere-des-rois.svg"])assert.ok(sw.includes(token),token+" absent")});
 
 test("la carte propose les catacombes comme région de haut niveau",()=>{assert.ok(html.includes('data-place="crypt"'));const js=readFileSync(new URL("../app.js",import.meta.url),"utf8");assert.ok(js.includes("crypt:6"));assert.ok(js.includes("LES CATACOMBES DU SERMENT"))});
+
+test("le journal relie les chroniques et le boss final",()=>{assert.ok(html.includes('id="achievementText"'));assert.ok(html.includes('id="bossQuest"'));const js=readFileSync(new URL("../app.js",import.meta.url),"utf8");for(const token of ["Le Seigneur des Catacombes","bossDefeated","enemyBoss","bossQuest"])assert.ok(js.includes(token),token+" absent")});
+test("toutes les ressources précachées existent",()=>{const sw=readFileSync(new URL("../sw.js",import.meta.url),"utf8");const matches=[...sw.matchAll(/"\.\/([^\"]+)"/g)];for(const m of matches)assert.ok(existsSync(new URL("../"+m[1],import.meta.url)),m[1]+" absent du cache")});
