@@ -28,3 +28,6 @@ test("l’interface Tamagotchi affiche humeur et raccourcis des régions",()=>{a
 test("le service worker précache le sprite-sheet original de Corvin",()=>{const sw=readFileSync(new URL("../sw.js",import.meta.url),"utf8");assert.ok(sw.includes("corvin-sprites.webp"))});
 
 test("le chevalier conserve le ratio pixel art et des animations distinctes",()=>{const css=readFileSync(new URL("../style.css",import.meta.url),"utf8");assert.ok(css.includes("background-size:400% 400%"));assert.ok(css.includes("image-rendering:pixelated"));assert.ok(css.includes(".pet.walk"));assert.ok(css.includes(".pet.sleep"))});
+
+test("les quatre régions utilisent leurs décors dédiés",()=>{const css=readFileSync(new URL("../style.css",import.meta.url),"utf8");const app=readFileSync(new URL("../app.js",import.meta.url),"utf8");for(const place of ["refuge","forest","grave","crypt"])assert.ok(css.includes('.scene[data-place="'+place+'"]'));assert.ok(app.includes('dataset.place=state.place'))});
+test("les poses de Corvin correspondent aux lignes du sprite-sheet",()=>{const app=readFileSync(new URL("../app.js",import.meta.url),"utf8");assert.ok(app.includes('happy:[[2,0],[2,1]]'));assert.ok(app.includes('sleep:[[2,2],[2,3]]'));assert.ok(app.includes('fight:[[3,2],[3,3]]'))});
