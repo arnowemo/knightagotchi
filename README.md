@@ -2,7 +2,15 @@
 
 Jeu de compagnon virtuel dark fantasy, conçu pour Android sous forme de PWA installable.
 
-## Jouer sur Android
+## Installer le jeu
+
+Le projet propose une version web installable (PWA) et une application Android native embarquant le jeu.
+
+### APK Android
+
+Les compilations debug sont générées automatiquement par GitHub Actions sur la branche `rebuild/les-terres-maudites`. Ouvrir l’onglet Actions, choisir le dernier workflow « Build Android APK », puis télécharger l’artefact `les-terres-maudites-debug-apk`.
+
+### Jouer sur Android
 1. Publier le dépôt avec GitHub Pages (source : branche `rebuild/les-terres-maudites`, dossier racine).
 2. Ouvrir l'URL HTTPS dans Chrome ou Samsung Internet.
 3. Choisir « Installer l'application » ou « Ajouter à l'écran d'accueil ».
@@ -21,4 +29,7 @@ La progression reste sur l'appareil et n'est pas synchronisée entre plusieurs a
 - Boutique de consommables et forge d'arme évolutive.
 - Armure et lame améliorables, bonus de défense et d'attaque.
 - Renommer le compagnon et activer un petit motif sonore.
-- Décors spécifiques au refuge, à la forêt et au cimetière.
+- Quatre régions, dont les Catacombes du Serment et leur boss final.
+- Ambiances animées : pluie noire, brume et cendres.
+- Sprites du chevalier animés selon ses actions.
+- Export et import de sauvegarde par code.
