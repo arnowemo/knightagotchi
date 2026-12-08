@@ -1,4 +1,20 @@
-const $=id=>document.getElementById(id);const KEY="terres-maudites-save-v1";const initial={name:"Corvin",health:100,hunger:76,energy:82,bond:25,xp:0,gold:12,rations:3,potions:1,day:1,last:Date.now(),place:"refuge",enemy:0,enemyMax:36,enemyName:"Le rôdeur creux",guard:false,kills:0,herbs:0,weaponLevel:0,armorLevel:0,dailyClaimed:false,dailyDate:new Date().toDateString(),dailyStartKills:0,sound:false,battle:false,skillReady:true,log:["Jour 1 — Corvin a prêté serment sous les cendres."]};let state;try{state={...initial,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch{state={...initial}}let visual="idle";let toastTimer;
+const $=id=>document.getElementById(id);const KEY="terres-maudites-save-v1";const initial={name:"Corvin",health:100,hunger:76,energy:82,bond:25,xp:0,gold:12,rations:3,potions:1,day:1,last:Date.now(),place:"refuge",enemy:0,enemyMax:36,enemyName:"Le rôdeur creux",guard:false,kills:0,herbs:0,weaponLevel:0,armorLevel:0,dailyClaimed:false,dailyDate:new Date().toDateString(),dailyStartKills:0,sound:false,battle:false,skillReady:true,log:["Jour 1 — Corvin a prêté serment sous les cendres."]};function normalizeState(raw){
+ const source=raw&&typeof raw==="object"&&!Array.isArray(raw)?raw:{};
+ const next={...initial,...source};
+ const bounded=(key,min,max,fallback)=>{const value=Number(source[key]??fallback);next[key]=Number.isFinite(value)?Math.max(min,Math.min(max,Math.round(value))):fallback};
+ for(const key of ["health","hunger","energy","bond"])bounded(key,0,100,initial[key]);
+ for(const key of ["xp","gold","rations","potions","kills","herbs","weaponLevel","armorLevel","day","enemy","enemyMax","dailyStartKills"])bounded(key,0,key==="xp"?100000000:key==="gold"?1000000:key==="day"?1000000:key==="enemyMax"?10000:100000,initial[key]??0);
+ next.name=typeof source.name==="string"&&source.name.trim()?source.name.trim().slice(0,18):initial.name;
+ next.place=["refuge","forest","grave","crypt"].includes(source.place)?source.place:"refuge";
+ next.enemyName=typeof source.enemyName==="string"?source.enemyName.slice(0,60):initial.enemyName;
+ next.log=Array.isArray(source.log)?source.log.filter(x=>typeof x==="string").slice(0,12).map(x=>x.slice(0,240)):initial.log.slice();
+ for(const key of ["guard","dailyClaimed","sound","battle","skillReady","enemyBoss","bossDefeated"])next[key]=Boolean(source[key]);
+ next.dailyDate=typeof source.dailyDate==="string"?source.dailyDate:initial.dailyDate;
+ next.last=Number.isFinite(Number(source.last))?Number(source.last):Date.now();
+ next.started=Number.isFinite(Number(source.started))?Number(source.started):Date.now();
+ return next;
+}
+let state;try{state=normalizeState(JSON.parse(localStorage.getItem(KEY)||"{}"))}catch{state=normalizeState(initial)}let visual="idle";let toastTimer;
 const clamp=n=>Math.max(0,Math.min(100,Math.round(n)));const level=()=>1+Math.floor(state.xp/40);
 function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
 function animate(kind,duration=1400){visual=kind;spriteIndex=0;render();if(duration)setTimeout(()=>{if(visual===kind){visual="idle";spriteIndex=0;render()}},duration)}
@@ -40,4 +56,4 @@ let audioContext=null;function playChime(){try{audioContext=audioContext||new(wi
 
 $("forgeArmor").addEventListener("click",()=>{if(state.gold<18)return note("La forge réclame 18 couronnes.","…");if(state.armorLevel>=3)return note("Ton armure est déjà au maximum.","⛨");state.gold-=18;state.armorLevel++;state.xp+=4;note("Les plaques sont renforcées. Les coups feront moins mal.","⚒");save()});
 $("exportSave").addEventListener("click",()=>{const data=btoa(unescape(encodeURIComponent(JSON.stringify(state))));prompt("Copie ce code pour conserver ta sauvegarde :",data)});
-$("importSave").addEventListener("click",()=>{const code=prompt("Colle ici ton code de sauvegarde :");if(!code)return;try{const restored=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));if(!restored||typeof restored!=="object"||!Number.isFinite(restored.health)||!Number.isFinite(restored.xp))throw new Error("invalid");state={...initial,...restored};state.last=Date.now();note("La sauvegarde a été restaurée.","✦");save()}catch{note("Code de sauvegarde invalide. Rien n’a été modifié.","!") }});
+$("importSave").addEventListener("click",()=>{const code=prompt("Colle ici ton code de sauvegarde :");if(!code)return;try{const restored=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));if(!restored||typeof restored!=="object"||!Number.isFinite(restored.health)||!Number.isFinite(restored.xp))throw new Error("invalid");state=normalizeState(restored);state.last=Date.now();note("La sauvegarde a été restaurée.","✦");save()}catch{note("Code de sauvegarde invalide. Rien n’a été modifié.","!") }});
