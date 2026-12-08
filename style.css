@@ -13,3 +13,9 @@
 @keyframes moonpulse{50%{box-shadow:0 0 52px #b84d5866;opacity:.95}}
 .action-grid button,.place,.navbtn{transition:background .18s ease,transform .18s ease,border-color .18s ease}
 .action-grid button:focus-visible,.place:focus-visible,.navbtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.battle-actions{display:flex;gap:8px;margin-top:8px}.battle-actions button{flex:1}
+.scene[data-place="forest"]{background:linear-gradient(#17202a,#18221c 70%,#100e10)}
+.scene[data-place="forest"]:before{background:linear-gradient(180deg,#121a2455,transparent 35%,#0b090bd9),url('assets/forest.svg') center/cover}
+.scene[data-place="grave"]{background:linear-gradient(#1b1824,#292027 70%,#100e10)}
+.scene[data-place="grave"]:before{background:linear-gradient(180deg,#17121e55,transparent 35%,#0b090bd9),url('assets/grave.svg') center/cover}
