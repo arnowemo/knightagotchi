@@ -184,7 +184,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#3b1725 0,#130d16 42%,#08070b 
 @media(max-width:370px){.action-grid{gap:5px}.action-grid button{min-height:78px}.action-grid small{font-size:7px}.scene .pet-wrap{transform:translateX(-50%) scale(.92)}}
 
 /* Vie discrète du décor : brume, braises et lumière mouvante. */
-.scene:before{background-size:cover;image-rendering:pixelated;animation:sceneDrift 34s ease-in-out infinite alternate;transform-origin:center}
+.scene:before{background-size:cover;image-rendering:auto;animation:sceneDrift 34s ease-in-out infinite alternate;transform-origin:center}
 @keyframes sceneDrift{0%{transform:scale(1.015) translate3d(-.35%,0,0)}100%{transform:scale(1.065) translate3d(.45%,-.25%,0)}}
 .scene .weather-fx{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 18% 72%,#ffb04a12 0,transparent 25%),radial-gradient(ellipse at 82% 35%,#7b8cc51a 0,transparent 30%)}
 .scene .weather-fx:before,.scene .weather-fx:after{content:"";position:absolute;inset:-15%;pointer-events:none}
