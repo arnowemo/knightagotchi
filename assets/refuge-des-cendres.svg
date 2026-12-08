@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#111522"/><stop offset=".58" stop-color="#29202a"/><stop offset="1" stop-color="#100d13"/></linearGradient>
+ <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#554044"/><stop offset="1" stop-color="#171218"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#f6b36d" stop-opacity=".85"/><stop offset=".35" stop-color="#b64d3e" stop-opacity=".3"/><stop offset="1" stop-color="#b64d3e" stop-opacity="0"/></radialGradient>
+ <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#51434b"/><stop offset="1" stop-color="#211b24"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1200" height="800" fill="url(#sky)"/>
+<circle cx="920" cy="145" r="72" fill="#c6a9ad" opacity=".48"/>
+<circle cx="920" cy="145" r="110" fill="#b68eaa" opacity=".12" filter="url(#blur)"/>
+<path d="M0 490 0 310 105 310 105 225 180 250 180 170 260 195 260 315 340 315 340 245 415 210 475 270 475 490Z" fill="#171721" stroke="#51404a" stroke-width="12"/>
+<path d="M720 500V280l75-75 70 30v-95l80 35v95l85-45 75 55v220Z" fill="#171721" stroke="#57424b" stroke-width="13"/>
+<path d="M70 490V355h105V285h65v205M815 500V330h85v-70h75v240M1020 500V350h105v-70h55" fill="none" stroke="#75606a" stroke-width="13" opacity=".55"/>
+<g fill="#e1a56e" opacity=".72"><path d="M145 350h30v70h-30zM865 335h24v72h-24zM1045 355h28v68h-28z"/></g>
+<g fill="#f3bf83"><circle cx="160" cy="345" r="15"/><circle cx="877" cy="328" r="13"/><circle cx="1059" cy="348" r="14"/></g>
+<ellipse cx="600" cy="650" rx="340" ry="180" fill="url(#glow)"/>
+<path d="M0 570Q260 500 480 565T900 550T1200 570V800H0Z" fill="url(#floor)"/>
+<path d="M0 650Q250 595 470 650T900 635T1200 650" fill="none" stroke="#8c6b62" stroke-width="8" opacity=".22"/>
+<path d="M0 720Q250 670 520 720T1000 710T1200 720" fill="none" stroke="#9b7564" stroke-width="5" opacity=".15"/>
+<g fill="#c18a65" opacity=".6"><circle cx="280" cy="565" r="4"/><circle cx="330" cy="620" r="3"/><circle cx="875" cy="580" r="4"/><circle cx="960" cy="665" r="3"/><circle cx="730" cy="535" r="3"/></g>
+<g opacity=".65" fill="#d2b59b"><path d="M0 0h1200v800H0z" fill="none" stroke="#b48b83" stroke-width="3" opacity=".14"/></g>
+</svg>
