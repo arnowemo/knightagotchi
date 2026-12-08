@@ -143,12 +143,13 @@ body{background:radial-gradient(ellipse at 50% 0%,#3b1725 0,#130d16 42%,#08070b 
 .scene[data-place="grave"] .campfire{filter:grayscale(.45) drop-shadow(0 0 14px #9a6d9d)}
 .scene[data-place="crypt"] .campfire{filter:hue-rotate(35deg) drop-shadow(0 0 15px #8c62b5)}
 
-/* Décors illustrés originaux : une atlas 2x2, séparée du sprite animé de Corvin. */
-.scene:before{content:"";position:absolute;inset:0;z-index:0;opacity:1;background-image:linear-gradient(180deg,#100b1640 0%,transparent 42%,#09070b88 100%),url("assets/terres-scenes-atlas.webp");background-repeat:no-repeat;background-size:100% 100%,200% 200%;background-position:center,0 0}
-.scene[data-place="refuge"]:before{background-position:center,0 0}
-.scene[data-place="forest"]:before{background-position:center,100% 0}
-.scene[data-place="grave"]:before{background-position:center,0 100%}
-.scene[data-place="crypt"]:before{background-position:center,100% 100%}
+
+/* Décors peints en pixel art, indépendants du sprite animé de Corvin. */
+.scene:before{content:"";position:absolute;inset:0;z-index:0;opacity:1;background-repeat:no-repeat;background-position:center;background-size:cover}
+.scene[data-place="refuge"]:before{background-image:linear-gradient(180deg,#100b1622 0%,transparent 42%,#09070b55 100%),url("assets/refuge-scene-192.webp")}
+.scene[data-place="forest"]:before{background-image:linear-gradient(180deg,#0b131722 0%,transparent 42%,#080b0a55 100%),url("assets/forest-scene-192.webp")}
+.scene[data-place="grave"]:before{background-image:linear-gradient(180deg,#14101c22 0%,transparent 42%,#09070b66 100%),url("assets/graveyard-scene-192.webp")}
+.scene[data-place="crypt"]:before{background-image:linear-gradient(180deg,#100b1822 0%,transparent 45%,#08060b66 100%),url("assets/crypt-scene-192.webp")}
 .scene .moon,.scene .ruin,.scene .embers,.scene .campfire,.scene .ground{display:none!important}
 .scene .scene-meta,.scene .weather-fx,.scene .pet-wrap,.scene .scene-name{z-index:2}
 .scene .pet-wrap{bottom:8px}
