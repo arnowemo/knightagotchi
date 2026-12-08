@@ -1,16 +1,17 @@
-# Knightagotchi — Les Chevaliers Oubliés
+# Les Terres Maudites
 
-Prototype PWA mobile en français : prends soin d'Aldric, chevalier des Cendres.
+Jeu de compagnon virtuel dark fantasy, conçu pour Android sous forme de PWA installable.
 
-## Mise en ligne
-Le site est servi par GitHub Pages en HTTPS. Ouvre l'URL publiée par GitHub Pages dans Chrome ou Samsung Internet.
+## Jouer sur Android
+1. Publier le dépôt avec GitHub Pages (source : branche `rebuild/les-terres-maudites`, dossier racine).
+2. Ouvrir l'URL HTTPS dans Chrome ou Samsung Internet.
+3. Choisir « Installer l'application » ou « Ajouter à l'écran d'accueil ».
 
-## Installation Android
-1. Ouvre l'adresse du jeu dans Chrome ou Samsung Internet.
-2. Menu ⋮ → « Installer l'application » ou « Ajouter à l'écran d'accueil ».
-3. Lance Knightagotchi depuis son icône.
+## Fonctionnalités
+- Compagnon Corvin avec faim, énergie, vitalité et lien affectif.
+- Rituels : nourrir, reposer, réconforter et entraîner.
+- Exploration, combat au tour par tour, expérience et récompenses.
+- Régions déblocables, journal d'aventure et progression persistante.
+- Sauvegarde locale et cache hors ligne via service worker.
 
-## Sauvegarde
-La progression est conservée localement dans le navigateur via localStorage. Effacer les données du navigateur peut supprimer la sauvegarde ; elle n'est pas synchronisée entre appareils.
-
-Le jeu peut fonctionner hors connexion après son premier chargement grâce au service worker.
+La progression reste sur l'appareil et n'est pas synchronisée entre plusieurs appareils.

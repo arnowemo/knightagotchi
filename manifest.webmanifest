@@ -1,1 +1,1 @@
-{"name":"Knightagotchi — Les Chevaliers Oubliés","short_name":"Knightagotchi","start_url":"./","display":"standalone","background_color":"#100d14","theme_color":"#17121d","description":"Prends soin d'Aldric, chevalier des Cendres.","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{"name":"Les Terres Maudites","short_name":"Terres Maudites","lang":"fr","start_url":"./","scope":"./","display":"standalone","background_color":"#100d10","theme_color":"#130f12","description":"Un compagnon à protéger dans un royaume condamné."}
