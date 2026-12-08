@@ -15,3 +15,10 @@ Jeu de compagnon virtuel dark fantasy, conçu pour Android sous forme de PWA ins
 - Sauvegarde locale et cache hors ligne via service worker.
 
 La progression reste sur l'appareil et n'est pas synchronisée entre plusieurs appareils.
+
+## Progression étendue
+- Contrat quotidien : vaincre deux créatures pour obtenir couronnes et expérience.
+- Boutique de consommables et forge d'arme évolutive.
+- Armure et lame améliorables, bonus de défense et d'attaque.
+- Renommer le compagnon et activer un petit motif sonore.
+- Décors spécifiques au refuge, à la forêt et au cimetière.
