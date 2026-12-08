@@ -39,3 +39,5 @@
 @keyframes mist-drift{from{transform:translateX(-5%) scale(1)}to{transform:translateX(7%) scale(1.12)}}
 @keyframes ashfall{from{transform:translateY(-8%)}to{transform:translateY(12%)}}
 @media(prefers-reduced-motion:reduce){.weather-fx,.pet,.campfire i,.moon{animation:none!important}}
+
+.rank{min-width:105px}.xp-track{height:4px;width:100%;margin-top:7px;background:#100d10;border:1px solid #55404a}.xp-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#95614b,#e0bd82);transition:width .35s ease}.rank>small:last-child{font:8px Cinzel;color:var(--muted);letter-spacing:.5px}

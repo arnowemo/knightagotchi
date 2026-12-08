@@ -17,3 +17,5 @@ test("toutes les ressources précachées existent",()=>{const sw=readFileSync(ne
 test("les conditions météo ont leurs effets visuels",()=>{const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");assert.ok(html.includes("weather-fx"));const js=readFileSync(new URL("../app.js",import.meta.url),"utf8");assert.ok(js.includes("dataset.weather=mode"));const css=readFileSync(new URL("../style.css",import.meta.url),"utf8");for(const token of ["data-weather=\"pluie\"","data-weather=\"brume\"","data-weather=\"cendres\""])assert.ok(css.includes(token),token+" absent")});
 
 test("les améliorations de lame augmentent les dégâts normaux",()=>{const js=readFileSync(new URL("../app.js",import.meta.url),"utf8");assert.ok(js.includes("state.enemy-((guarded?17:12)+(state.weaponLevel*4))"))});
+
+test("la progression affiche l’expérience vers le prochain niveau",()=>{assert.ok(html.includes('id="xpBar"'));assert.ok(html.includes('id="xpText"'));const js=readFileSync(new URL("../app.js",import.meta.url),"utf8");assert.ok(js.includes("state.xp%40/40*100"))});
