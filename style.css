@@ -30,3 +30,12 @@
 .scene[data-place="crypt"]{background:linear-gradient(#17151d,#28202b 70%,#100e10)}.scene[data-place="crypt"]:before{background:linear-gradient(180deg,#12111a66,transparent 35%,#0b090bd9),url("assets/catacombes-du-serment.svg") center/cover}
 
 .chronicle-badge{display:grid;gap:6px;margin:12px 0;padding:12px 14px;background:linear-gradient(110deg,#352328,#1a171b);border:1px solid #6b4844}.chronicle-badge b{font:10px Cinzel;letter-spacing:1px;color:var(--gold)}.chronicle-badge span{font-size:10px;color:var(--muted);line-height:1.5}.quest-buttons{display:grid;gap:6px}.quest-buttons button{font:9px Cinzel;letter-spacing:.5px;padding:8px;background:#342328;border:1px solid #6b4844;color:#e3cda9}.quest-buttons button:disabled{opacity:.35}.battle-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.battle-actions button{font-size:9px;padding:9px 3px}
+
+.weather-fx{position:absolute;inset:-25%;z-index:-1;pointer-events:none;opacity:0}
+.scene[data-weather="pluie"] .weather-fx{opacity:.7;background:repeating-linear-gradient(108deg,transparent 0 18px,#b9c9d322 19px,#b9c9d322 20px,transparent 21px 38px);animation:rainfall .55s linear infinite}
+.scene[data-weather="brume"] .weather-fx{opacity:.55;background:radial-gradient(ellipse at 18% 70%,#c2c0c522 0,transparent 48%),radial-gradient(ellipse at 82% 55%,#c2c0c51f 0,transparent 44%);animation:mist-drift 12s ease-in-out infinite alternate}
+.scene[data-weather="cendres"] .weather-fx{opacity:.62;background-image:radial-gradient(circle,#e2b18c88 1px,transparent 2px),radial-gradient(circle,#c6b6a477 1px,transparent 2px);background-size:61px 77px,89px 103px;background-position:0 0,35px 41px;animation:ashfall 9s linear infinite}
+@keyframes rainfall{from{transform:translate3d(-12px,-12px,0)}to{transform:translate3d(12px,28px,0)}}
+@keyframes mist-drift{from{transform:translateX(-5%) scale(1)}to{transform:translateX(7%) scale(1.12)}}
+@keyframes ashfall{from{transform:translateY(-8%)}to{transform:translateY(12%)}}
+@media(prefers-reduced-motion:reduce){.weather-fx,.pet,.campfire i,.moon{animation:none!important}}
