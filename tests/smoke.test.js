@@ -2,7 +2,7 @@ import test from "node:test";import assert from "node:assert/strict";import {rea
 const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");
 test("l’application référence ses fichiers essentiels",()=>{for(const path of ["style.css","app.js","manifest.webmanifest","sw.js","assets/knight.svg","assets/corvin.svg","assets/refuge-bg.webp","assets/ruins.svg","assets/crest.svg"])assert.ok(existsSync(new URL("../"+path,import.meta.url)),path+" manquant")});
 test("la page expose les vues et commandes principales",()=>{for(const token of ["view-refuge","view-journal","view-sac","view-monde","data-action=\"feed\"","data-action=\"rest\"","data-action=\"pet\"","data-action=\"train\""])assert.ok(html.includes(token),token+" absent")});
-test("les animations utilisent les sprites illustrés",()=>{const js=readFileSync(new URL("../app.js",import.meta.url),"utf8");for(const token of ["assets/corvin.svg","idleFrame"])assert.ok(js.includes(token),token+" absent")});
+test("les animations utilisent les sprites illustrés",()=>{const js=readFileSync(new URL("../app.js",import.meta.url),"utf8");for(const token of ["assets/corvin-sprites.webp","spriteFrames","updateSprite"])assert.ok(js.includes(token),token+" absent")});
 test("les fonctions de progression et de forge sont présentes",()=>{const js=readFileSync(new URL("../app.js",import.meta.url),"utf8");for(const token of ["dailyClaimed","weaponLevel","function buy","guarded","claimDaily"])assert.ok(js.includes(token),token+" absent")});
 test("les vues de jeu disposent de décors par région",()=>{const css=readFileSync(new URL("../style.css",import.meta.url),"utf8");for(const token of ["foret-des-murmures.svg","cimetiere-des-rois.svg","chateau-des-cendres.svg"])assert.ok(css.includes(token),token+" absent")});
 test("le manifeste décrit une application française installable",()=>{const manifest=JSON.parse(readFileSync(new URL("../manifest.webmanifest",import.meta.url),"utf8"));assert.equal(manifest.lang,"fr");assert.equal(manifest.display,"standalone")});
@@ -20,7 +20,7 @@ test("les améliorations de lame augmentent les dégâts normaux",()=>{const js=
 
 test("la progression affiche l’expérience vers le prochain niveau",()=>{assert.ok(html.includes('id="xpBar"'));assert.ok(html.includes('id="xpText"'));const js=readFileSync(new URL("../app.js",import.meta.url),"utf8");assert.ok(js.includes("state.xp%40/40*100"))});
 
-test("Corvin utilise le nouveau sprite original dans tous ses états",()=>{const js=readFileSync(new URL("../app.js",import.meta.url),"utf8");assert.ok(js.includes('idle:"assets/corvin.svg"'));assert.ok(js.includes('fight:"assets/corvin.svg"'));const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");assert.ok(html.includes('src="assets/corvin.svg"'))});
+test("Corvin utilise le nouveau sprite original dans tous ses états",()=>{const js=readFileSync(new URL("../app.js",import.meta.url),"utf8");assert.ok(js.includes("spriteFrames"));assert.ok(js.includes("fight:[[3,1],[3,2],[3,3]]"));const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");assert.ok(html.includes('id="petSprite"'))});
 
 test("les trois territoires maudits remplacent le décor du refuge",()=>{const css=readFileSync(new URL("../style.css",import.meta.url),"utf8");for(const token of ['.scene[data-place="forest"]:before','.scene[data-place="grave"]:before','.scene[data-place="crypt"]:before'])assert.ok(css.includes(token),token+" absent")});
 
