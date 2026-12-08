@@ -113,3 +113,20 @@ body{background:radial-gradient(ellipse at 50% 0%,#3b1725 0,#130d16 42%,#08070b 
 .region-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:13px 0 3px}.region-strip button{display:grid;justify-items:center;gap:3px;min-height:76px;padding:8px 3px;background:linear-gradient(145deg,#2b1d28,#151019);border:1px solid #66404a;color:#f0d8bd}.region-strip button.selected{border:1px solid #e4a95e;box-shadow:0 0 12px #c16b3f66,inset 0 0 10px #a34a3933}.region-strip button span{font-size:19px}.region-strip button b{font:10px Georgia,serif}.region-strip button small{font:8px system-ui,sans-serif;color:#b89a96}
 .panel{padding:15px}.map{border:1px solid #714650;background:linear-gradient(#15101b88,#15101bcc),url("assets/chateau-des-cendres.svg") center/cover}.place{background:#211721;border-color:#62404a;color:#ebd5bd}.place.selected{border-color:#dba66b;background:#38232a}.quest,.daily-contract,.chronicle-badge,.battle{background:linear-gradient(110deg,#35212b,#18121b);border-color:#754650}.quest-art{color:#e4b46e}.quest p,.intro{color:#c4aaa5}
 @media(max-width:390px){.brand h1{font-size:18px}.scene{height:350px}.pet-wrap{transform:translateX(-50%) scale(.88);transform-origin:bottom center}.action-grid button{min-height:78px}.action-grid button small{font-size:8px}}
+
+/* Corvin: conserver le ratio natif des cellules 4x4 du sprite-sheet */
+.pet{width:128px;height:128px;left:22px;bottom:0;filter:drop-shadow(0 5px 4px #050307)}
+.pet .sprite-frame{display:block;width:100%;height:100%;background-size:400% 400%;background-repeat:no-repeat;image-rendering:pixelated;image-rendering:crisp-edges;transform:translateZ(0)}
+.pet-wrap{width:172px;height:188px;bottom:44px}
+.pet.idle{animation:bob 2.7s ease-in-out infinite}
+.pet.walk{animation:walk-bob .34s steps(2,end) 5}
+.pet.happy{animation:hop .36s steps(2,end) 3}
+.pet.sleep{animation:snooze 2.5s ease-in-out infinite}
+.pet.fight{animation:slash .42s steps(3,end) 2}
+.pet.hurt{animation:hit .16s steps(2,end) 3}
+.scene{background-color:#130f16}
+.scene:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 70%,transparent 35%,#07050b66 100%);z-index:1}
+.pet-wrap{z-index:3}
+.pet,.pet .sprite-frame{position:absolute}
+.pet{z-index:2}
+@media(max-width:390px){.pet{width:116px;height:116px;left:28px}.pet-wrap{width:160px;height:170px;bottom:42px}}

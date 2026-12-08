@@ -26,3 +26,5 @@ test("les trois territoires maudits remplacent le décor du refuge",()=>{const c
 
 test("l’interface Tamagotchi affiche humeur et raccourcis des régions",()=>{assert.ok(html.includes("mood-strip"));assert.ok(html.includes("region-strip"))});
 test("le service worker précache le sprite-sheet original de Corvin",()=>{const sw=readFileSync(new URL("../sw.js",import.meta.url),"utf8");assert.ok(sw.includes("corvin-sprites.webp"))});
+
+test("le chevalier conserve le ratio pixel art et des animations distinctes",()=>{const css=readFileSync(new URL("../style.css",import.meta.url),"utf8");assert.ok(css.includes("background-size:400% 400%"));assert.ok(css.includes("image-rendering:pixelated"));assert.ok(css.includes(".pet.walk"));assert.ok(css.includes(".pet.sleep"))});
