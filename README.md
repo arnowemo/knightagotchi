@@ -10,7 +10,13 @@ Le projet propose une version web installable (PWA) et une application Android n
 
 Les compilations debug sont générées automatiquement par GitHub Actions sur la branche `rebuild/les-terres-maudites`. Ouvrir l’onglet Actions, choisir le dernier workflow « Build Android APK », puis télécharger l’artefact `les-terres-maudites-debug-apk`.
 
-### Jouer sur Android
+### Direction artistique 0.3.0
+
+- Interface Tamagotchi remaniée pour mobile, avec humeur et accès rapide aux régions.
+- Corvin possède un sprite-sheet pixel art original de 16 poses, animé selon ses actions.
+- Nouveau décor illustré pour le refuge et palette gothique retravaillée.
+
+## Jouer sur Android
 1. Publier le dépôt avec GitHub Pages (source : branche `rebuild/les-terres-maudites`, dossier racine).
 2. Ouvrir l'URL HTTPS dans Chrome ou Samsung Internet.
 3. Choisir « Installer l'application » ou « Ajouter à l'écran d'accueil ».
