@@ -1,0 +1,11 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'fr.terresmaudites.game'
+ compileSdk 35
+ defaultConfig { applicationId 'fr.terresmaudites.game'; minSdk 23; targetSdk 35; versionCode 1; versionName '0.1.0' }
+}
+tasks.register('syncWebAssets', Copy) {
+ from(rootProject.file('../../')) { include 'index.html','style.css','app.js','manifest.webmanifest'; include 'assets/**' }
+ into layout.projectDirectory.dir('src/main/assets/public')
+}
+tasks.named('preBuild').configure { dependsOn 'syncWebAssets' }
