@@ -197,3 +197,23 @@ body{background:radial-gradient(ellipse at 50% 0%,#3b1725 0,#130d16 42%,#08070b 
 .scene .speech{z-index:4;animation:speechFloat 3s ease-in-out infinite}
 @keyframes speechFloat{50%{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){.scene:before,.scene .weather-fx:before,.scene .weather-fx:after,.scene .speech{animation:none!important}}
+
+
+/* Atmosphères propres à chaque territoire : le décor vit sans gêner Corvin. */
+.scene[data-place="forest"] .weather-fx{background:radial-gradient(ellipse at 18% 72%,#65a98b20,transparent 34%),radial-gradient(ellipse at 78% 30%,#7ba7d52b,transparent 38%)}
+.scene[data-place="forest"] .weather-fx:before{background-image:radial-gradient(3px 1px at 14% 26%,#b5c58b99 98%,transparent),radial-gradient(2px 2px at 32% 67%,#8cc6c088 98%,transparent),radial-gradient(2px 1px at 62% 44%,#d1a26a99 98%,transparent),radial-gradient(2px 2px at 83% 78%,#9bbf8a88 98%,transparent);animation:forestDrift 17s linear infinite}
+.scene[data-place="forest"] .weather-fx:after{background:linear-gradient(180deg,transparent 20%,#b4d7d51a 52%,transparent 80%);animation:forestMist 12s ease-in-out infinite alternate}
+@keyframes forestDrift{0%{transform:translate(-1%,-2%) rotate(-2deg)}100%{transform:translate(2%,3%) rotate(3deg)}}
+@keyframes forestMist{0%{transform:translateX(-4%);opacity:.2}100%{transform:translateX(5%);opacity:.75}}
+.scene[data-place="grave"] .weather-fx{background:radial-gradient(ellipse at 50% 68%,#b7b1d21b,transparent 50%),linear-gradient(180deg,#17132b15,transparent)}
+.scene[data-place="grave"] .weather-fx:before{background-image:radial-gradient(2px 2px at 12% 74%,#c9d2e0aa 98%,transparent),radial-gradient(1px 1px at 28% 42%,#d9d4e5aa 98%,transparent),radial-gradient(2px 2px at 57% 63%,#aebad899 98%,transparent),radial-gradient(1px 1px at 79% 28%,#e0d9edaa 98%,transparent);animation:graveMotes 20s linear infinite}
+.scene[data-place="grave"] .weather-fx:after{background:linear-gradient(0deg,#c7c0d51b,transparent 48%,#a8b8d111);animation:mistSweep 15s ease-in-out infinite alternate}
+@keyframes graveMotes{0%{transform:translateY(3%);opacity:.3}100%{transform:translateY(-5%);opacity:.8}}
+.scene[data-place="crypt"] .weather-fx{background:radial-gradient(ellipse at 50% 38%,#8a79c526,transparent 48%),linear-gradient(180deg,#100b221c,#08060c55)}
+.scene[data-place="crypt"] .weather-fx:before{background-image:radial-gradient(2px 2px at 18% 38%,#b6a8e8aa 98%,transparent),radial-gradient(1px 1px at 39% 72%,#d0c4f0aa 98%,transparent),radial-gradient(2px 2px at 68% 28%,#9e91d6aa 98%,transparent),radial-gradient(1px 1px at 86% 62%,#d5c7f0aa 98%,transparent);animation:cryptDust 24s linear infinite}
+.scene[data-place="crypt"] .weather-fx:after{background:radial-gradient(ellipse at 50% 100%,#7b68ad20,transparent 58%);animation:cryptPulse 7s ease-in-out infinite alternate}
+@keyframes cryptDust{0%{transform:translateY(4%);opacity:.35}100%{transform:translateY(-5%);opacity:.85}}
+@keyframes cryptPulse{0%{opacity:.3}100%{opacity:.8}}
+#petWrap{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
+#petWrap:focus-visible{outline:2px solid #e8c17d;outline-offset:5px;border-radius:12px}
+@media(prefers-reduced-motion:reduce){.scene .weather-fx:before,.scene .weather-fx:after{animation:none!important}}
