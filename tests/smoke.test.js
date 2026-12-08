@@ -23,3 +23,6 @@ test("la progression affiche l’expérience vers le prochain niveau",()=>{asser
 test("Corvin utilise le nouveau sprite original dans tous ses états",()=>{const js=readFileSync(new URL("../app.js",import.meta.url),"utf8");assert.ok(js.includes('idle:"assets/corvin.svg"'));assert.ok(js.includes('fight:"assets/corvin.svg"'));const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");assert.ok(html.includes('src="assets/corvin.svg"'))});
 
 test("les trois territoires maudits remplacent le décor du refuge",()=>{const css=readFileSync(new URL("../style.css",import.meta.url),"utf8");for(const token of ['.scene[data-place="forest"]:before','.scene[data-place="grave"]:before','.scene[data-place="crypt"]:before'])assert.ok(css.includes(token),token+" absent")});
+
+test("l’interface Tamagotchi affiche humeur et raccourcis des régions",()=>{assert.ok(html.includes("mood-strip"));assert.ok(html.includes("region-strip"))});
+test("le service worker précache le sprite-sheet original de Corvin",()=>{const sw=readFileSync(new URL("../sw.js",import.meta.url),"utf8");assert.ok(sw.includes("corvin-sprites.webp"))});
