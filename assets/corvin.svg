@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 160" shape-rendering="crispEdges">
+<defs><linearGradient id="iron" x2="0.9" y2="1"><stop stop-color="#d0c3ad"/><stop offset=".38" stop-color="#77727a"/><stop offset="1" stop-color="#29252d"/></linearGradient><linearGradient id="cape" x2="1" y2="1"><stop stop-color="#c64b50"/><stop offset="1" stop-color="#571b2b"/></linearGradient></defs>
+<!-- torn crimson mantle -->
+<path d="M37 56 19 70 8 111 2 132 18 127 26 146 42 136 52 153 67 139 83 151 94 130 111 138 107 101 94 64 77 54Z" fill="url(#cape)" stroke="#211319" stroke-width="4"/>
+<path d="M17 100 8 126 24 118 32 135 43 118 57 139 62 105 45 83Z" fill="#7e2636" stroke="#351923" stroke-width="3"/>
+<!-- boots -->
+<path d="M42 117 38 143 31 149 31 156 58 156 63 148 59 119ZM76 117 79 143 73 150 76 157 104 156 108 148 99 139 94 116Z" fill="#353039" stroke="#17141a" stroke-width="4"/>
+<path d="M33 150h27v7H29zm46 0h27v7H75z" fill="#17151b"/>
+<!-- legs -->
+<path d="M42 101 39 128 60 136 68 111 62 97ZM72 99 67 126 92 134 99 108 91 94Z" fill="url(#iron)" stroke="#211c22" stroke-width="4"/>
+<path d="m43 111 18 5m15-3 17 6" stroke="#c3b39d" stroke-width="3"/>
+<!-- body and pauldrons -->
+<path d="M38 61 29 82 37 112 63 121 91 111 98 82 85 60Z" fill="url(#iron)" stroke="#17141a" stroke-width="5"/>
+<path d="m43 69 39-2 7 28-45 8Z" fill="#46424a" stroke="#211c22" stroke-width="3"/>
+<path d="m53 76 24-1 5 25-32 1Z" fill="#8b7b70" stroke="#29232a" stroke-width="3"/>
+<path d="m62 78 7 8-7 9-7-8Z" fill="#a83343" stroke="#3a1822" stroke-width="2"/>
+<path d="M33 67 19 78 27 99 43 94 49 76ZM87 67 103 75 109 96 94 103 82 81Z" fill="url(#iron)" stroke="#17141a" stroke-width="4"/>
+<path d="m24 82 13 3m59-2 10-3" stroke="#d3c4ac" stroke-width="3"/>
+<!-- arms -->
+<path d="m34 85-11 20 9 12 16-19zm57 0 13 17-9 13-16-16Z" fill="#57515a" stroke="#211c22" stroke-width="4"/>
+<path d="m25 104 13 7-5 13-15-5zm77-1-12 8 6 13 14-7Z" fill="#aaa092" stroke="#28222a" stroke-width="3"/>
+<!-- neck scarf -->
+<path d="m43 55 38-2 10 14-22 13-30-10Z" fill="#9c303e" stroke="#28151d" stroke-width="4"/>
+<path d="m43 64 30 10 19-8-7 15-24 5-23-11Z" fill="#c64a50"/>
+<!-- helmet -->
+<path d="M31 47 28 26 39 9 62 3 86 12 99 30 94 57 80 67 44 64Z" fill="url(#iron)" stroke="#17141a" stroke-width="5"/>
+<path d="m34 26 10-15 19-5 3 14-25 16Z" fill="#d2c4b1"/>
+<path d="m65 6 19 7 11 17-18 5-15-14Z" fill="#77717a"/>
+<path d="m31 42 65-3-3 17-57 4Z" fill="#15141a" stroke="#201a20" stroke-width="4"/>
+<path d="m40 47 17-1-2 7-15 1zm31-2 18-1-3 8-16 1Z" fill="#f3bd72"/>
+<path d="m43 60 40 1-8 9-24-2Z" fill="#55505a" stroke="#211b22" stroke-width="3"/>
+<!-- helmet crest and rune -->
+<path d="m55 8 7-7 8 8-6 7Z" fill="#a93643" stroke="#27151d" stroke-width="2"/>
+<path d="m62 17 6 8-6 8-6-8Z" fill="#b63a47"/>
+<!-- sword hilt over shoulder -->
+<path d="m29 64-17-24 5-4 19 23Z" fill="#8f6c4b" stroke="#21171b" stroke-width="3"/>
+<path d="m8 34 14 14-5 5L3 39Z" fill="#b9a58b" stroke="#20191e" stroke-width="3"/>
+<!-- little highlights -->
+<path d="m42 91 9 4m28-3 8-4m-36 37 9 2m25-3 9-2" stroke="#e0cdb4" stroke-width="2"/>
+</svg>

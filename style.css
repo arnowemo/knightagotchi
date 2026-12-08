@@ -41,3 +41,43 @@
 @media(prefers-reduced-motion:reduce){.weather-fx,.pet,.campfire i,.moon{animation:none!important}}
 
 .rank{min-width:105px}.xp-track{height:4px;width:100%;margin-top:7px;background:#100d10;border:1px solid #55404a}.xp-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#95614b,#e0bd82);transition:width .35s ease}.rank>small:last-child{font:8px Cinzel;color:var(--muted);letter-spacing:.5px}
+
+/* Refonte Tamagotchi — refuge illustré et compagnon au premier plan */
+:root{--bg:#09090d;--panel:#1b1417;--panel2:#2b1d21;--line:#68443f;--muted:#b4a094;--paper:#f0dfc5;--red:#a63240;--gold:#e0b778}
+body{background:radial-gradient(ellipse at 50% 0%,#4a2028 0,#171116 42%,#08080b 100%);font-family:Georgia,serif}
+.shell{width:min(100%,560px);padding:calc(10px + env(safe-area-inset-top)) 12px calc(22px + env(safe-area-inset-bottom))}
+.topbar{padding:10px 8px 16px;border:1px solid #6c4640;border-radius:13px 13px 3px 3px;background:linear-gradient(120deg,#211418,#100d11);box-shadow:0 6px 24px #0008}
+.brand{gap:10px}.sigil{font-size:42px;color:#c13b48}.brand p{font-size:9px;letter-spacing:2.5px;color:#c7a98a}h1{font-size:21px;line-height:1.04;letter-spacing:1.3px}.day{border-radius:8px;background:#100d10}
+.nav{padding:4px;margin:12px 0;border-radius:11px;border:1px solid #745049;background:linear-gradient(90deg,#20161a,#120f13);box-shadow:inset 0 1px #ffffff12}
+.navbtn{border-radius:8px;padding:12px 3px;font-size:21px}.navbtn span{font-size:11px}.navbtn.active{background:linear-gradient(150deg,#593039,#291c21);box-shadow:inset 0 -3px #c34a4e,0 0 12px #9d394433;color:#f0c98e}
+.scene{height:clamp(360px,100vw,500px);border:2px solid #8a5a4b;border-radius:12px;box-shadow:0 10px 28px #0009,inset 0 0 0 3px #170e12; background:#17121a;isolation:isolate}
+.scene:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#100b1640 0%,transparent 40%,#09070bd9 100%),url("assets/refuge-bg.webp") center 55%/cover no-repeat;opacity:1;z-index:-1}
+.scene-meta{top:12px;left:14px;right:14px;font:10px Georgia,serif;letter-spacing:1.4px;color:#f2d5a5;text-shadow:0 2px 5px #000}
+.moon,.ruin,.embers,.campfire,.ground{display:none}
+.weather-fx{z-index:0;inset:0}
+.pet-wrap{z-index:2;left:53%;bottom:35px;width:154px;height:218px}
+.pet{left:8px;bottom:0;width:138px;height:190px;animation:bob 2.2s ease-in-out infinite;filter:drop-shadow(0 8px 7px #090609)}
+.pet img{object-fit:contain;image-rendering:pixelated;image-rendering:crisp-edges}
+.speech{top:0;right:-4px;border:2px solid #e1b779;border-radius:9px 9px 9px 2px;background:#211316ed;color:#f5d69f;padding:6px 10px;font:14px Georgia,serif;box-shadow:0 3px 8px #0008}
+.scene-name{bottom:9px;font:11px Georgia,serif;letter-spacing:2px;color:#f0c99a}
+.identity{margin-top:11px;padding:14px;border:1px solid #66443f;border-radius:10px;background:linear-gradient(120deg,#2b1b20,#151115);box-shadow:0 5px 15px #0005}
+.identity small,.rank small{font:9px Georgia,serif;letter-spacing:1.5px;color:#c7a78a}
+.identity h2{font:bold 25px Georgia,serif;letter-spacing:2.5px;color:#f0d7b4}
+.identity p{font:12px Georgia,serif;color:#d1bba6}
+.rank strong{font:17px Georgia,serif;color:#f2c77f}
+.xp-track{height:6px;border-radius:6px;background:#09080b}.xp-track i{background:linear-gradient(90deg,#a33b44,#f0bd73)}
+.stats,.actions,.panel{margin-top:12px;padding:15px;border:1px solid #684640;border-radius:11px;background:linear-gradient(145deg,#2a1b20,#151115);box-shadow:0 5px 16px #0006}
+.section-head{margin-bottom:14px}.section-head h3{font:bold 14px Georgia,serif;letter-spacing:1.3px;color:#f0d6b3}.section-head span{font:9px Georgia,serif;color:#c39b77}
+.stat{grid-template-columns:24px 70px 1fr 30px;gap:8px;margin:13px 0}
+.stat>span{font-size:18px;color:#e3b97f}.stat label{font:12px Georgia,serif;color:#e1cdb8}.stat>b{font:12px Georgia,serif;color:#f3dec2}
+.bar{height:9px;border-radius:8px;background:#100d10;border:1px solid #674947}.bar i{border-radius:8px}
+.actions{background:linear-gradient(140deg,#21171b,#120f12)}
+.action-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.action-grid button{min-height:84px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:4px;padding:9px 4px;border:1px solid #80564a;border-radius:9px;background:linear-gradient(155deg,#3b2528,#1b1418);box-shadow:inset 0 1px #ffffff12,0 3px 7px #0007}
+.action-grid button>b{font-size:25px;line-height:1;color:#f0c17e}
+.action-grid strong{font:bold 12px Georgia,serif;color:#f4dfc2}.action-grid small{font:9px Georgia,serif;color:#c2a58f}
+.panel{min-height:340px}
+.quest,.daily-contract,.chronicle-badge,.battle,.inventory div,.equipment,.place{border-radius:8px}
+footer{font:12px Georgia,serif;color:#dfb98a}
+@media(min-width:520px){.shell{padding-top:24px}.scene{height:480px}}
+@media(max-width:370px){.action-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pet-wrap{left:55%;transform:scale(.88);transform-origin:bottom center}}
