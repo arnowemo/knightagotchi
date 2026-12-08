@@ -81,3 +81,8 @@ body{background:radial-gradient(ellipse at 50% 0%,#4a2028 0,#171116 42%,#08080b 
 footer{font:12px Georgia,serif;color:#dfb98a}
 @media(min-width:520px){.shell{padding-top:24px}.scene{height:480px}}
 @media(max-width:370px){.action-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pet-wrap{left:55%;transform:scale(.88);transform-origin:bottom center}}
+
+/* Chaque territoire possède sa propre toile de fond */
+.scene[data-place="forest"]:before{background:linear-gradient(180deg,#10182022 0%,transparent 42%,#080d0bd9 100%),url("assets/foret-des-murmures.svg") center/cover no-repeat}
+.scene[data-place="grave"]:before{background:linear-gradient(180deg,#17121e22 0%,transparent 42%,#09070bd9 100%),url("assets/cimetiere-des-rois.svg") center/cover no-repeat}
+.scene[data-place="crypt"]:before{background:linear-gradient(180deg,#160d1b33 0%,transparent 42%,#08060bdc 100%),url("assets/catacombes-du-serment.svg") center/cover no-repeat}

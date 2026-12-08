@@ -21,3 +21,5 @@ test("les améliorations de lame augmentent les dégâts normaux",()=>{const js=
 test("la progression affiche l’expérience vers le prochain niveau",()=>{assert.ok(html.includes('id="xpBar"'));assert.ok(html.includes('id="xpText"'));const js=readFileSync(new URL("../app.js",import.meta.url),"utf8");assert.ok(js.includes("state.xp%40/40*100"))});
 
 test("Corvin utilise le nouveau sprite original dans tous ses états",()=>{const js=readFileSync(new URL("../app.js",import.meta.url),"utf8");assert.ok(js.includes('idle:"assets/corvin.svg"'));assert.ok(js.includes('fight:"assets/corvin.svg"'));const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");assert.ok(html.includes('src="assets/corvin.svg"'))});
+
+test("les trois territoires maudits remplacent le décor du refuge",()=>{const css=readFileSync(new URL("../style.css",import.meta.url),"utf8");for(const token of ['.scene[data-place="forest"]:before','.scene[data-place="grave"]:before','.scene[data-place="crypt"]:before'])assert.ok(css.includes(token),token+" absent")});
